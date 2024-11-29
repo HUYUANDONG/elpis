@@ -1,1 +1,2 @@
 #elpis
+#node v18.19.0
