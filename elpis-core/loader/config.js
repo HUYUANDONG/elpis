@@ -27,19 +27,9 @@ module.exports = (app) => {
     //获取config.env
     let envConfig = {}
     try {
-        if (app.env.isLocal()) {
-            //本地
-            envConfig = require(path.resolve(configPath, `.${sep}config.local.js`));
-        } else if (app.env.isBeta()) {
-            //测试
-            envConfig = require(path.resolve(configPath, `.${sep}config.beta.js`));
-        } else if (app.env.isProduction()) {
-            //生产
-            envConfig = require(path.resolve(configPath, `.${sep}config.prod.js`));
-        }
-
+        envConfig = require(path.resolve(configPath, `.${sep}config.${app.env.get()}.js`));
     } catch (error) {
-        console.log('[exeption] config.env.js not found')
+        console.log(`[exeption] config.${app.env.get()}.js not found`)
     }
 
     //覆盖config.default,并加载到app.config
