@@ -43,7 +43,7 @@ module.exports = {
         //加载controller
         controllerLoader(app);
         console.log('controllerLoader is done')
-        //加载service
+        // //加载service
         serviceLoader(app);
         console.log('serviceLoader is done')
         //加载config

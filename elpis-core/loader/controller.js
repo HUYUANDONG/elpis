@@ -37,7 +37,7 @@ module.exports = (app) => {
         const names = name.split(sep);
         names.forEach((item,index)=>{
             if (index === names.length - 1) {
-                //文件 controller里面都是class类
+                //文件 controller返回的是class类
                 const ControllerModule = require(path.resolve(file))(app);
                 tempController[item] =new ControllerModule();
             } else {
