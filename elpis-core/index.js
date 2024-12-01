@@ -33,7 +33,7 @@ module.exports = {
         app.bussinessPath = path.resolve(app.baseDir, `.${sep}app`);
         // 挂载环境变量配置
         app.env = env;
-        console.log('env is done')
+        console.log(`env is done env:${app.env.get()}`)
         //加载middleware
         milllewareLoader(app);
         console.log('milllewareLoader is done')
@@ -57,7 +57,7 @@ module.exports = {
             require(path.resolve(app.bussinessPath, `.${sep}middleware.js`))(app);console.log('global middleware is done')
         }
         catch (e) {
-            console.log('[exeption]  middleware.js is not find')
+            console.log('[exeption]  global middleware.js is not find')
         }
         //注册路由(需中间件先处理)
         routerLoader(app);

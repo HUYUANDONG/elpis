@@ -3,3 +3,4 @@ package-lock.lock
 .vscode
 .DS_Store
 DS_Store
+config/config.local.js

@@ -18,7 +18,6 @@ module.exports = (app) => {
     const extendPath = path.resolve(app.bussinessPath, `.${sep}extend`);
     const fileList = glob.sync(path.resolve(extendPath, `.${sep}**${sep}*.js`));
     //遍历所有文件，将内容加载到app下
-    // const extend = {};
     fileList.forEach((file) => {
         //读取文件路径
         let name  = path.resolve(file);

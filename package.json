@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "lint": "eslint --quiet --ext .js,.vue .",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "env":"_ENV=local nodemon ./index.js",
+    "beta":"_ENV=beta node ./index.js",
+    "prod":"_ENV=production node ./index.js"
   },
   "repository": {
     "type": "git",
