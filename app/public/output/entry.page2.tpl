@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+  <head>
     <title>Document</title>
-</head>
-<body>
+  </head>
+  <body>
     <h1>page2</h1>
-</body>
+  </body>
 </html>
