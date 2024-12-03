@@ -1,5 +1,5 @@
 const Ajv = require('ajv');
-const ajv = new Ajv();
+const ajv = new Ajv({ coerceTypes: true }); //更改数据的数据类型以匹配 type 关键字
 /**
  * 检查参数的非法性
  * @param {object} app koa实例
@@ -26,37 +26,31 @@ module.exports = (app) => {
       return await next();
     }
     let valid = true;
-    // ajv 校验器
-    let validate;
     //检验 headers
     if (valid && headers && schema.headers) {
       schema.headers.$schema = $schema;
-      validate = ajv.compile(schema.headers);
-      valid = validate(headers);
+      valid = ajv.validate(schema.headers, headers);
     }
-    //检验 body
+    //ajv检验 body
     if (valid && body && schema.body) {
       schema.body.$schema = $schema;
-      validate = ajv.compile(schema.body);
-      valid = validate(body);
+      valid = ajv.validate(schema.body, body);
     }
     //检验 query
     if (valid && query && schema.query) {
       schema.query.$schema = $schema;
-      validate = ajv.compile(schema.query);
-      valid = validate(query);
+      valid = ajv.validate(schema.query, query);
     }
     //检验 params
     if (valid && params && schema.params) {
       schema.params.$schema = $schema;
-      validate = ajv.compile(schema.params);
-      valid = validate(params);
+      valid = ajv.validate(schema.params, params);
     }
     if (!valid) {
       ctx.status = 200;
       ctx.body = {
         success: false,
-        message: `request validate fail:${ajv.errorsText(validate.errors)}`,
+        message: `request validate fail:${ajv.errorsText()}`,
         code: 442,
       };
       return;
