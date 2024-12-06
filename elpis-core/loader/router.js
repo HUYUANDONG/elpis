@@ -16,9 +16,6 @@ module.exports = (app) => {
   //注册路由
   const fileList = glob.sync(path.resolve(routerPath, `.${sep}**${sep}*.js`));
   fileList.forEach((file) => {
-    //module.exports = (app,router) => {
-    //    router.get('xx',xxController)
-    // }
     require(path.resolve(file))(app, router);
   });
   //路由兜底（健壮性考虑）

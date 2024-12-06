@@ -4,7 +4,7 @@ const { sep } = path; //不同操作系统的路径斜杠分隔符
 const env = require('./env');
 
 //引入loader
-const milllewareLoader = require('./loader/middleware');
+const middlewareLoader = require('./loader/middleware');
 const extendLoader = require('./loader/extend');
 const configLoader = require('./loader/config');
 const routerLoader = require('./loader/router');
@@ -35,8 +35,8 @@ module.exports = {
     app.env = env;
     console.log(`env is done env:${app.env.get()}`);
     //加载middleware
-    milllewareLoader(app);
-    console.log('milllewareLoader is done');
+    middlewareLoader(app);
+    console.log('middlewareLoader is done');
     //加载routerschema
     routerSchemaLoader(app);
     console.log('routerSchemaLoader is done');

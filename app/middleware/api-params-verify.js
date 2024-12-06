@@ -13,12 +13,11 @@ module.exports = (app) => {
       return await next();
     }
     //获取请求参数
-    const { path, method, params } = ctx;
+    const { path, method } = ctx;
     const { headers, body, query } = ctx.request;
 
     app.logger.info(`[${method} ${path}] body: ${JSON.stringify(body)}`);
     app.logger.info(`[${method} ${path}] query: ${JSON.stringify(query)}`);
-    app.logger.info(`[${method} ${path}] params: ${JSON.stringify(params)}`);
     app.logger.info(`[${method} ${path}] headers: ${JSON.stringify(headers)}`);
 
     const schema = app.routerSchema[path]?.[method.toLowerCase()];
@@ -40,11 +39,6 @@ module.exports = (app) => {
     if (valid && query && schema.query) {
       schema.query.$schema = $schema;
       valid = ajv.validate(schema.query, query);
-    }
-    //检验 params
-    if (valid && params && schema.params) {
-      schema.params.$schema = $schema;
-      valid = ajv.validate(schema.params, params);
     }
     if (!valid) {
       ctx.status = 200;
