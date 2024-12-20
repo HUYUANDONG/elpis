@@ -15,7 +15,6 @@ module.exports = (app) => {
       },
     }),
   );
-
   //引入ctx.body解析中间件
   const bodyParser = require('koa-bodyparser');
   app.use(
