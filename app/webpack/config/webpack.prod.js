@@ -105,7 +105,7 @@ const webpackConfig = merge.smart(webpackBaseConfig, {
       }),
       // 生成 gzip 压缩文件,后续放nginx上设置gzip
       new CompressionPlugin({
-        test: /\.(js|css|tpl|png)$/, // 压缩的文件类型
+        test: /\.(js|css|svg)$/, // 压缩的文件类型
         algorithm: 'gzip', // 使用 gzip 压缩算法
         threshold: 10240, // 只处理大于 10KB 的文件
         minRatio: 0.8, // 只有压缩率小于 0.8 的文件才会生成
