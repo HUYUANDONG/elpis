@@ -79,9 +79,11 @@ module.exports = {
     extensions: ['.js', '.vue', '.less', '.css'],
     alias: {
       '@pages': path.resolve(process.cwd(), './app/pages'), //路径别名
-      '@common': path.resolve(process.cwd(), './app/pages/common'), //路径别名
-      '@widgets': path.resolve(process.cwd(), './app/pages/widgets'), //路径别名
-      '@store': path.resolve(process.cwd(), './app/pages/store'), //路径别名
+      '@common': path.resolve(process.cwd(), './app/pages/common'),
+      '@widgets': path.resolve(process.cwd(), './app/pages/widgets'),
+      '@store': path.resolve(process.cwd(), './app/pages/store'),
+      '@plugins': path.resolve(process.cwd(), './app/pages/plugins'),
+      '@router': path.resolve(process.cwd(), './app/pages/router'),
     },
   },
   //配置插件
@@ -93,6 +95,8 @@ module.exports = {
     //将第三方库暴露到window context上，以便直接使用
     new webpack.ProvidePlugin({
       Vue: 'vue',
+      axios: 'axios',
+      _: 'lodash',
     }),
     // 定义全局常量
     new webpack.DefinePlugin({
