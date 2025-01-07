@@ -1,20 +1,12 @@
 module.exports = (app) => {
   const BaseService = require('./base')(app);
+  const modelList = require('../../model/index.js')(app);
   return class ProjectService extends BaseService {
     /**
-     * 获取项目列表
+     * 获取所有模型与项目的结构化数据
      */
-    async getList() {
-      return [
-        {
-          id: 1,
-          name: '项目1',
-        },
-        {
-          id: 2,
-          name: '项目2',
-        },
-      ];
+    async getModelList() {
+      return modelList;
     }
   };
 };

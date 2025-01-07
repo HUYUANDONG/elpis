@@ -6,6 +6,7 @@
   "scripts": {
     "lint": "eslint --quiet --ext .js,.vue .",
     "dev": "_ENV=local nodemon ./index.js",
+    "test": "_ENV=local mocha test/**/*.js",
     "beta": "_ENV=beta node ./index.js",
     "prod": "_ENV=production node ./index.js",
     "build:dev": "node --max_old_space_size=4096 ./app/webpack/dev.js",
