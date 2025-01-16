@@ -73,6 +73,7 @@ module.exports = (app) => {
       }
       modelItem.project[projectKey] = require(path.resolve(file));
       modelItem.project[projectKey].key = projectKey; // 注入projectKey
+      modelItem.project[projectKey].modelKey = modelKey; // 注入modelKey
     }
     if (type == 'model') {
       const modelKey = file.match(/\/model\/(.*?)\/model\.js/)?.[1];

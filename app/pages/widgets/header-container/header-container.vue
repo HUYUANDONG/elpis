@@ -26,7 +26,7 @@
     </el-header>
     <el-main class="main-container">
       <!-- 插槽 核心内容填充区域 -->
-      <slot name="name-content"></slot>
+      <slot name="main-content"></slot>
     </el-main>
   </el-container>
 </template>

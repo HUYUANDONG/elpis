@@ -19,7 +19,7 @@ module.exports = {
    *
    * options = {
    *    name: string 项目名称
-   *    homePath: string 首页
+   *    homePage: string 首页
    * }
    */
   start(options = {}) {

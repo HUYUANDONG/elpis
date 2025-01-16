@@ -131,6 +131,7 @@ module.exports = {
         },
         common: {
           //公共模块
+          test: /[\\/]common|widgets[\\/]/,
           name: 'common',
           minChunks: 2, //被引用2次及2次以上的模块
           minSize: 1, //最小文件分割大小1 byte
