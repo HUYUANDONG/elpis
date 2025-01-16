@@ -21,7 +21,7 @@ module.exports = (app) => {
   //路由兜底（健壮性考虑）
   router.get('*', async (ctx, next) => {
     ctx.status = 302; //重定向
-    ctx.redirect(`${app?.options?.homePath ?? '/'}`);
+    ctx.redirect(`${app?.options?.homePage ?? '/'}`);
   });
   //路由注册到app上
   app.use(router.routes());

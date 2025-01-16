@@ -1,7 +1,7 @@
 module.exports = {
   name: 'B站课程',
   desc: 'B站课堂管理系统',
-  homePage: '',
+  homePage: '/todo?proj_key=bilibili&key=video',
   menu: [
     {
       key: 'video',
@@ -12,7 +12,7 @@ module.exports = {
       name: '用户管理(B站)',
     },
     {
-      key: 'material',
+      key: 'resource',
       name: '课程资料',
       menuType: 'module',
       moduleType: 'sider',

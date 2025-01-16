@@ -18,7 +18,7 @@ const webpackConfig = merge.smart(webpackBaseConfig, {
   //产物输出配置
   output: {
     filename: 'js/[name]_[chunkhash:8].bundle.js',
-    path: path.resolve(process.cwd(), './app/public/dist/prod'),
+    path: path.resolve(process.cwd(), './app/public/dist/prod/'),
     publicPath: '/dist/prod/',
     crossOriginLoading: 'anonymous',
   },

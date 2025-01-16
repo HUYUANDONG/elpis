@@ -30,7 +30,7 @@ module.exports = (app) => {
      */
     fail(ctx, message, code) {
       ctx.body = {
-        success: true,
+        success: false,
         message,
         code,
       };

@@ -10,13 +10,13 @@ const dashboardConfig = {
       key: '', //菜单唯一描述
       name: '', //菜单名称
       menuType: '', // 枚举值 group/module
-      //当menuType为module时
+      //当menuType为group时
       subMenu: [
         {
           //可递归menuItem
         },
       ],
-      //当menuType为group时
+      //当menuType为module时
       moduleType: '', //枚举值 sider/iframe/custom/schema
       //当moduleType为sider时
       siderConfig: {

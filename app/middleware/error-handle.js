@@ -16,7 +16,7 @@ module.exports = (app) => {
       if (message && message.indexOf('template not found') > -1) {
         //页面临时重定向
         ctx.status = 302;
-        ctx.redirect(`${app?.options?.homePath ?? '/'}`);
+        ctx.redirect(`${app?.options?.homePage ?? '/'}`);
         return;
       }
       const resBody = {

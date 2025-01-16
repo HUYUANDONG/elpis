@@ -1,6 +1,6 @@
 <template>
   <HeaderContainer title="项目列表">
-    <template #name-content>
+    <template #main-content>
       <div v-loading="loading">
         <div v-for="item in modelList" :key="item.model?.key">
           <!-- 展示model -->
@@ -10,7 +10,6 @@
             </el-row>
             <div class="divider"></div>
           </div>
-
           <!-- 展示project -->
           <el-row flex class="project-list">
             <el-card v-for="projectItem in item.project" :key="projectItem.key" class="project-card">
@@ -54,9 +53,13 @@ const getModelList = async () => {
   }
   modelList.value = res.data;
 };
-
+/**
+ * 进入项目
+ * @param {object} project 项目
+ */
 const onHandleEnter = (project) => {
-  console.log('🚀 ~ onHandleEnter ~ project:', project);
+  const { origin } = window.location;
+  window.open(`${origin}/view/dashboard#${project.homePage}`);
 };
 onMounted(() => {
   getModelList();
@@ -92,7 +95,7 @@ onMounted(() => {
       height: 70px;
       color: darkgray;
       font-size: 15px;
-      overflow: scroll;
+      overflow: auto;
     }
   }
 }
