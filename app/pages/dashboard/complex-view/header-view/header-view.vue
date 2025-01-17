@@ -2,9 +2,9 @@
   <HeaderContainer :title="projName">
     <template #menu-content>
       <!-- 根据 menuStore.menuList 渲染 -->
-      <el-menu mode="horizontal" :default-active="activeKey" :ellipsis="false" @select="onHandleMenuSelect">
+      <el-menu mode="horizontal" :default-active="activeKey" :ellipsis="false" @select="onMenuSelect">
         <template v-for="item in menuStore.menuList" :key="item.key">
-          <SubMenu v-if="item.subMenu && item.subMenu.length > 0" :menuItem="item"></SubMenu>
+          <SubMenu v-if="item.subMenu && item.subMenu.length > 0" :menu-item="item"></SubMenu>
           <el-menu-item v-else :index="item.key">{{ item.name }}</el-menu-item>
         </template>
       </el-menu>
@@ -58,6 +58,16 @@ defineProps({
 const emit = defineEmits(['menu-select']);
 
 const activeKey = ref('');
+/**
+ * 设置当前激活菜单
+ */
+const setActiveKey = () => {
+  const menuItem = menuStore.findMenuItem({
+    key: 'key',
+    value: route.query.key,
+  });
+  activeKey.value = menuItem?.key;
+};
 watch(
   () => route.query.key,
   () => {
@@ -73,23 +83,13 @@ watch(
 onMounted(() => {
   setActiveKey();
 });
-/**
- * 设置当前激活菜单
- */
 
-const setActiveKey = () => {
-  const menuItem = menuStore.findMenuItem({
-    key: 'key',
-    value: route.query.key,
-  });
-  activeKey.value = menuItem?.key;
-};
 /**
  * 菜单点击事件
  * @param {string} menuKey 菜单key
  */
 
-const onHandleMenuSelect = (menuKey) => {
+const onMenuSelect = (menuKey) => {
   const menuItem = menuStore.findMenuItem({
     key: 'key',
     value: menuKey,
