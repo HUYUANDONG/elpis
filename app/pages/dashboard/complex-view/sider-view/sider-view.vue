@@ -34,9 +34,7 @@ const setMenuList = () => {
     key: 'key',
     value: route.query.key,
   });
-  if (menuItem) {
-    menuList.value = menuItem?.siderConfig?.menu ?? [];
-  }
+  menuList.value = menuItem?.siderConfig?.menu ?? [];
 };
 const activeKey = ref('');
 /**
@@ -53,7 +51,7 @@ const setActiveKey = () => {
       key: 'key',
       value: route.query.key,
     });
-    if (hMenuItem && hMenuItem?.siderConfig?.menu) {
+    if (hMenuItem?.siderConfig?.menu) {
       const siderMenuList = hMenuItem?.siderConfig?.menu;
       //找出左侧第一个菜单
       menuItem = menuStore.findFirstMenuItem(siderMenuList);
@@ -78,6 +76,7 @@ watch(
     setMenuList();
     setActiveKey();
   },
+  { deep: true },
 );
 onMounted(() => {
   setMenuList();

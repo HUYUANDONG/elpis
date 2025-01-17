@@ -33,7 +33,7 @@ module.exports = {
             menuType: 'module',
             moduleType: 'iframe',
             iframeConfig: {
-              path: 'www.baidu.com',
+              path: 'https://cn.vuejs.org',
             },
           },
           {
@@ -80,7 +80,7 @@ module.exports = {
 
       moduleType: 'iframe',
       iframeConfig: {
-        path: 'www.baidu.com',
+        path: 'https://cn.vuejs.org',
       },
     },
   ],

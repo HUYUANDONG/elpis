@@ -79,6 +79,7 @@ watch(
   () => {
     setActiveKey();
   },
+  { deep: true },
 );
 onMounted(() => {
   setActiveKey();

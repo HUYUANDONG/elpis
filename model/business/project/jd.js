@@ -23,7 +23,7 @@ module.exports = {
           menuType: 'module',
           moduleType: 'iframe',
           iframeConfig: {
-            path: 'www.jd.com',
+            path: 'https://www.jd.com',
           },
         },
       ],

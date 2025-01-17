@@ -7,7 +7,7 @@ module.exports = {
       key: 'order',
       moduleType: 'iframe',
       iframeConfig: {
-        path: 'www.baidu.com',
+        path: 'https://cn.vuejs.org',
       },
     },
     {
