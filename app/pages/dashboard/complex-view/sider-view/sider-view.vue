@@ -55,7 +55,7 @@ const setActiveKey = () => {
       const siderMenuList = hMenuItem?.siderConfig?.menu;
       //找出左侧第一个菜单
       menuItem = menuStore.findFirstMenuItem(siderMenuList);
-      if (!menuItem) {
+      if (menuItem) {
         onHandleMenuSelect(menuItem.key);
       }
     }
