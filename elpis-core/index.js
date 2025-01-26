@@ -15,7 +15,7 @@ const routerSchemaLoader = require('./loader/router-schema');
 module.exports = {
   /**
    * 启动项目
-   * @param {object} options 项目配置
+   * @param {Object} options 项目配置
    *
    * options = {
    *    name: string 项目名称

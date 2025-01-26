@@ -3,7 +3,7 @@ const glob = require('glob');
 const { sep } = path;
 /**
  * middleware loader
- * @param {object} app koa实例
+ * @param {Object} app koa实例
  *
  * 加载所有middleware,可通过app.middlewares.${目录}.${文件}访问
  *

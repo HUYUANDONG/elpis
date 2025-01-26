@@ -109,7 +109,7 @@ const onHandleMenuSelect = (menuKey) => {
     custom: customConfig?.path,
   };
   router.push({
-    path: `/sider${pathMap[moduleType]}`,
+    path: `/view/dashboard/sider${pathMap[moduleType]}`,
     query: {
       ...route.query,
       sider_key: key,

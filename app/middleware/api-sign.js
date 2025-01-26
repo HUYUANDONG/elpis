@@ -2,7 +2,7 @@ const md5 = require('md5');
 
 /**
  * api合法性校验
- * @param {object} app koa实例
+ * @param {Object} app koa实例
  */
 module.exports = (app) => {
   return async (ctx, next) => {

@@ -17,15 +17,20 @@ const curl = ({
   const signKey = 'defc1cce0ca94a2cbcb34637bb3cbbe5';
   const st = Date.now();
   const signature = md5(`${signKey}_${st}`);
+  const dtoHeaders = {
+    ...headers,
+    s_t: st,
+    s_sign: signature,
+
+  }
+  if (url.indexOf('/api/proj') > -1 && window.projKey) {
+    dtoHeaders.proj_key = window.projKey
+  }
   //构造请求参数
   const ajaxSetting = {
     url,
     method,
-    headers: {
-      ...headers,
-      s_t: st,
-      s_sign: signature,
-    },
+    headers: dtoHeaders,
     params: query,
     data,
     responseType,
@@ -46,8 +51,10 @@ const curl = ({
           ElMessage.error('请求参数异常');
         } else if (code == 445) {
           ElMessage.error('请求不合法');
-        } else if (code == 50000) {
-          ElMessage.error(message);
+        } else if (code == 445) {
+          ElMessage.error('请求不合法');
+        } else if (code == 446) {
+          ElMessage.error('缺少项目必要参数');
         } else {
           ElMessage.error(errorMessage);
         }
@@ -65,4 +72,5 @@ const curl = ({
       return Promise.resolve(error);
     });
 };
+
 export default curl;

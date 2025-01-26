@@ -8,6 +8,12 @@
   </head>
   <body>
     <div id="root"></div>
+    <input id="projKey" value="{{ projKey }}"  style="display: none;" />
   </body>
-  <script type="text/javascript"></script>
+  <script type="text/javascript">
+    try {
+      window.projKey = document.getElementById("projKey").value;
+    } catch (e) {
+    }
+  </script>
 </html>

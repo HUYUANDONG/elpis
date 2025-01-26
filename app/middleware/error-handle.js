@@ -1,6 +1,6 @@
 /**
  * 运行错误时兜底异常
- * @param {object} app koa 实例
+ * @param {Object} app koa 实例
  */
 module.exports = (app) => {
   return async (ctx, next) => {

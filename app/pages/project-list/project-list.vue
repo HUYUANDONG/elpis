@@ -55,11 +55,11 @@ const getModelList = async () => {
 };
 /**
  * 进入项目
- * @param {object} project 项目
+ * @param {Object} project 项目
  */
 const onHandleEnter = (project) => {
   const { origin } = window.location;
-  window.open(`${origin}/view/dashboard#${project.homePage}`);
+  window.open(`${origin}/view/dashboard${project.homePage}`);
 };
 onMounted(() => {
   getModelList();

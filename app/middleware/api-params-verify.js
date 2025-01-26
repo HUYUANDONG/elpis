@@ -2,7 +2,7 @@ const Ajv = require('ajv');
 const ajv = new Ajv({ coerceTypes: true }); //更改数据的数据类型以匹配 type 关键字
 /**
  * 检查参数的非法性
- * @param {object} app koa实例
+ * @param {Object} app koa实例
  * @returns
  */
 module.exports = (app) => {

@@ -10,7 +10,6 @@
 
 <script setup>
 const { menuItem } = defineProps(['menuItem']);
-console.log('🚀 ~ menuItem:', menuItem);
 </script>
 
 <style lang="less" scoped></style>

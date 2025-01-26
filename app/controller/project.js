@@ -3,7 +3,7 @@ module.exports = (app) => {
   return class ProjectController extends BaseController {
     /**
      * 获取当前projectkey获取项目配置
-     * @param {object} ctx ctx上下文
+     * @param {Object} ctx ctx上下文
      */
     async get(ctx) {
       const { proj_key: projKey } = ctx.request.query;
@@ -17,13 +17,12 @@ module.exports = (app) => {
     }
     /**
      * 获取当前projectkey对应模型下的项目列表，若无则全量获取
-     * @param {object} ctx ctx上下文
+     * @param {Object} ctx ctx上下文
      */
     async getList(ctx) {
       const { proj_key: projKey } = ctx.request.query;
       const { project: ProjectService } = app.service;
       const projectList = await ProjectService.getList({ projKey });
-      console.log('🚀 ~ ProjectController ~ getList ~ projectList:', projectList);
       //构造关键数据
       const dtoProjectList = projectList.map((item) => {
         const { modelKey, key, name, desc, homePage } = item;
@@ -33,7 +32,7 @@ module.exports = (app) => {
     }
     /**
      * 获取所有模型与项目的结构化数据
-     * @param {object} ctx ctx上下文
+     * @param {Object} ctx ctx上下文
      */
     async getModelList(ctx) {
       const { project: ProjectService } = app.service;

@@ -4,7 +4,7 @@ const { sep } = path;
 const KoaRouter = require('koa-router');
 /**
  * router
- * @param {object} app koa实例
+ * @param {Object} app koa实例
  *
  * 解析所以的app/router下的文件，加载到koarouter下
  */

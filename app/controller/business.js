@@ -1,0 +1,46 @@
+module.exports = (app) => {
+  const BaseController = require('./base')(app);
+  return class BusinessController extends BaseController {
+    /**
+     * 获取商品列表
+     * @param {Object} ctx 上下文
+     */
+    async getList(ctx) {
+      // const { product: BusinessService } = app.service;
+      // const productList = await BusinessService.getList();
+      const {page,size} = ctx.request.query;
+      this.success(ctx, [
+        {
+          id: '1',
+          name: `${ctx.projKey}-商品1`,
+          price: 100,
+          stock: 100,
+          create_time: '2020-01-01 01:00:00',
+        },
+        {
+          id: '2',
+          name: '商品2',
+          price: 200,
+          stock: 200,
+          create_time: '2020-01-01 02:00:00',
+        },
+        {
+          id: '3',
+          name: '商品3',
+          price: 300,
+          stock: 300,
+          create_time: '2020-01-01 03:00:00',
+        },
+      ], { total: 3,page,size });
+    }
+    /**
+ * 删除商品
+ * @param {Object} ctx 上下文
+ */
+    remove(ctx) {
+      const { id } = ctx.request.body;
+      this.success(ctx, { id })
+
+    }
+  };
+};

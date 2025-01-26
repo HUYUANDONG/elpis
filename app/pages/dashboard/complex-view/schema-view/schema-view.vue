@@ -6,14 +6,18 @@
 </template>
 
 <script setup>
+import { provide } from 'vue';
 import SearchPanel from './complex-view/search-panel/search-panel.vue';
 import TablePanel from './complex-view/table-panel/table-panel.vue';
 import { useSchema } from './hook/schema';
 
-const { api } = useSchema();
-setTimeout(() => {
-  console.log('api', api.value);
-}, 1000);
+const { api, tableSchema, tableConfig } = useSchema();
+provide('schemeViewData', {
+  api,
+  tableSchema,
+  tableConfig
+})
+
 </script>
 <style lang="less" scoped>
 .schema-view {

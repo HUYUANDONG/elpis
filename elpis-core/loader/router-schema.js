@@ -3,7 +3,7 @@ const glob = require('glob');
 const { sep } = path;
 /**
  * router schema loader
- * @param {object} app koa实例
+ * @param {Object} app koa实例
  *
  * 通过json-schema&ajv数据校验对API规则进行约束，配合api-params-verity中间件使用
  *
