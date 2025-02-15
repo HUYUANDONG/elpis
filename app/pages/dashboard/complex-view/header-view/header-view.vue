@@ -106,9 +106,8 @@ const onMenuSelect = (menuKey) => {
 const onHandleProjectCommand = (projKey) => {
   const projectItem = projectStore.projectList.find((item) => item.key === projKey);
   if (!projectItem || !projectItem.homePage) return;
-  const { origin, pathname } = window.location;
-  window.location.replace(`${origin}${pathname}#${projectItem.homePage}`);
-  window.location.reload();
+  const { host } = window.location;
+  window.location.replace(`http://${host}/view/dashboard${projectItem.homePage}`);
 };
 </script>
 <style lang="less" scoped>

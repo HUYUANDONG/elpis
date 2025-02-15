@@ -5,7 +5,7 @@
 module.exports = (app) => {
     return async (ctx, next) => {
         //只对业务 api 进行处理
-        if (ctx.path.indexOf('/api/proj') == -1) {
+        if (ctx.path.indexOf('/api/proj/') == -1) {
             return await next();
         }
         // 获取projKey

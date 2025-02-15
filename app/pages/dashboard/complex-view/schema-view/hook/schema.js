@@ -9,6 +9,9 @@ export const useSchema = () => {
   const api = ref('');
   const tableSchema = ref({});
   const tableConfig = ref({});
+  const searchSchema = ref({});
+  const searchConfig = ref({});
+
   //构造schemaConfig相关配置，输送给schemaView解析
   const buildData = () => {
     const { key, sider_key: siderKey } = route.query;
@@ -22,10 +25,22 @@ export const useSchema = () => {
       const configSchema = JSON.parse(JSON.stringify(sConfig.schema))
       api.value = sConfig.api ?? '';
       tableSchema.value = {}
-      tableConfig.value = {}
+      tableConfig.value = undefined
+      searchSchema.value = {}
+      searchConfig.value = undefined
       nextTick(() => {
+        // 构造 tableSchema tableConfig
         tableSchema.value = buildDtoSchema(configSchema,'table')
         tableConfig.value = sConfig.tableConfig
+        // 构造 searchSchema searchConfig
+        const dtoSearchSchema = buildDtoSchema(configSchema,'search')
+        for(const key in dtoSearchSchema.properties) {
+          if(route.query[key]) {
+            dtoSearchSchema.properties[key].option.default = route.query[key]
+          }
+        }
+        searchSchema.value = dtoSearchSchema
+        searchConfig.value = sConfig.searchConfig
       })
     }
   };
@@ -78,6 +93,8 @@ export const useSchema = () => {
   return {
     api,
     tableSchema,
-    tableConfig
+    tableConfig,
+    searchSchema,
+    searchConfig,
   };
 };

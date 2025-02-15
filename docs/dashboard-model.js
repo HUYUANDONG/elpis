@@ -48,36 +48,46 @@ const dashboardConfig = {
               tableOption: {
                 ...elTableColumnConfig, // 标准el-table-column配置
                 visiable: true, // 是否显示 (默认true)
-                toFixed:2, // 保留几位小数
-              }
+                toFixed: 2, // 保留几位小数
+              },
+              // 字段在search-bar配置
+              searchOption: {
+                ...elComponentConfig, // 标准el-component-column配置
+                comtype: '', // 组件类型 input/select/datepicker/
+                default: '', // 默认值
+                //  当comtype == select
+                enumList: [], // 枚举值
+                //  当comtype == dynamic select
+                api: '', //接口地址
+              },
             },
             // ...
-          }
+          },
         },
-        
+
         tableConfig: {
-          headerButton:[
+          headerButton: [
             {
-              label:'',// 按钮名称
-              eventKey:'',// 事件名
-              eventOption: {},// 按钮事件配置
-              ...elButtonConfig // 标准el-button配置
-            }
+              label: '', // 按钮名称
+              eventKey: '', // 事件名
+              eventOption: {}, // 按钮事件配置
+              ...elButtonConfig, // 标准el-button配置
+            },
           ],
           rowButtons: [
             {
-              label:'',// 按钮名称
-              eventKey:'',// 事件名
+              label: '', // 按钮名称
+              eventKey: '', // 事件名
               eventOption: {
                 // 当eventkey为remove时
                 params: {
                   // paramKey 参数的健值
                   // rowValueKey 参数值（当格式为schema::tableKey的时候，到table中找响应字段 => user_id::schema::user_id）
-                  paramKey:rowValueKey
-                }
-              },// 按钮事件配置
-              ...elButtonConfig // 标准el-button配置
-            }
+                  paramKey: rowValueKey,
+                },
+              }, // 按钮事件配置
+              ...elButtonConfig, // 标准el-button配置
+            },
           ],
         }, // table配置
         searchConfig: {}, // search-bar配置

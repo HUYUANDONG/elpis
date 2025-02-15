@@ -23,7 +23,7 @@ const curl = ({
     s_sign: signature,
 
   }
-  if (url.indexOf('/api/proj') > -1 && window.projKey) {
+  if (url.indexOf('/api/proj/') > -1 && window.projKey) {
     dtoHeaders.proj_key = window.projKey
   }
   //构造请求参数

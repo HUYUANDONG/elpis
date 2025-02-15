@@ -6,8 +6,8 @@
         @click="onOperateHandle({ btnConfig: item, rowData: null })">{{ item.label }}</el-button>
     </el-row>
     <!-- schema table (widgets 组件) -->
-    <SchemaTable ref="schemaTableRef" :schema="tableSchema" :api="api" :buttons="tableConfig?.rowButtons ?? []"
-      @operate="onOperateHandle"></SchemaTable>
+    <SchemaTable ref="schemaTableRef" :schema="tableSchema" :api="api" :apiParams="apiParams"
+      :buttons="tableConfig?.rowButtons ?? []" @operate="onOperateHandle"></SchemaTable>
   </el-card>
 </template>
 
@@ -18,7 +18,7 @@ import $curl from '@common/curl';
 import SchemaTable from '@widgets/schema-table/schema-table.vue';
 
 const emit = defineEmits(['operate']);
-const { api, tableSchema, tableConfig } = inject('schemeViewData');
+const { api, tableSchema, tableConfig, apiParams } = inject('schemeViewData');
 const schemaTableRef = ref(null);
 const EventHandleMap = {
   'remove': removeData
@@ -39,7 +39,7 @@ const onOperateHandle = ({ btnConfig, rowData }) => {
 /**
  * 删除数据
  */
-function removeData  ({ btnConfig, rowData })  {
+function removeData({ btnConfig, rowData }) {
   const { eventOption } = btnConfig
   if (!eventOption?.params) {
     return

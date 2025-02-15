@@ -9,7 +9,7 @@ module.exports = (app) => {
   return async (ctx, next) => {
     const $schema = 'http://json-schema.org/draft-07/schema#';
     //只处理api接口参数校验
-    if (ctx.path.indexOf('/api') == -1) {
+    if (ctx.path.indexOf('/api/') == -1) {
       return await next();
     }
     //获取请求参数

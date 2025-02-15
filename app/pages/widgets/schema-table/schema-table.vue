@@ -8,7 +8,8 @@
       </template>
       <el-table-column v-if="buttons?.length" label="操作" fixed="right" :width="operationWidth">
         <template #default="scoped">
-          <el-button v-for="item in buttons" link v-bind="item" :key="item.label" @click="operationHandle({btnConfig:item,rowData:scoped.row})" >
+          <el-button v-for="item in buttons" link v-bind="item" :key="item.label"
+            @click="operationHandle({ btnConfig: item, rowData: scoped.row })">
             {{ item.label }}
           </el-button>
         </template>
@@ -17,8 +18,7 @@
     <el-row justify="end">
       <el-pagination class="pagination" :page-sizes="[10, 20, 50, 100, 200]" :page-size="pageSize"
         :current-page="currentPage" layout="total, sizes, prev, pager, next, jumper" :total="total"
-        @size-change="onSizeChange" @current-change="onCurrentChange"
-        ></el-pagination>
+        @size-change="onSizeChange" @current-change="onCurrentChange"></el-pagination>
     </el-row>
   </div>
 </template>
@@ -58,6 +58,12 @@ const props = defineProps({
     type: String,
   },
   /**
+   * api参数
+   */
+  apiParams: {
+    type: Object,
+  },
+  /**
    * 按钮配置
    * @example
    * [
@@ -73,7 +79,7 @@ const props = defineProps({
     type: Array,
   }
 });
-const { schema, api, buttons } = toRefs(props);
+const { schema, api, buttons, apiParams } = toRefs(props);
 const emit = defineEmits(['operate']);
 //计算操作拦宽度
 const operationWidth = computed(() => {
@@ -89,7 +95,7 @@ const pageSize = ref(50);
 onMounted(() => {
   initData();
 });
-watch([api, schema], () => {
+watch([api, schema, apiParams], () => {
   initData();
 }, { deep: true });
 const initData = async () => {
@@ -112,11 +118,12 @@ const fetchTableData = async () => {
   }
   showLoading()
   const res = await $curl({
-    url: api.value+'/list',
+    url: api.value + '/list',
     method: 'get',
     query: {
       page: currentPage.value,
-      size: pageSize.value,
+        size: pageSize.value,
+      ...apiParams.value
     },
     errorMessage: '获取数据失败',
   });
