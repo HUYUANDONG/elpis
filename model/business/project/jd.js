@@ -1,7 +1,7 @@
 module.exports = {
   name: '京东',
   desc: '京东电商系统',
-  homePage: '/todo?proj_key=jd&key=product',
+  homePage: '/schema?proj_key=jd&key=product',
   menu: [
     {
       key: 'shop-setting',
@@ -23,7 +23,7 @@ module.exports = {
           menuType: 'module',
           moduleType: 'iframe',
           iframeConfig: {
-            path: 'www.jd.com',
+            path: 'https://www.jd.com',
           },
         },
       ],

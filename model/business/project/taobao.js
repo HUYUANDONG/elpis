@@ -1,13 +1,13 @@
 module.exports = {
   name: '淘宝',
   desc: '淘宝电商系统',
-  homePage: '/todo?proj_key=taobao&key=product',
+  homePage: '/schema?proj_key=taobao&key=product',
   menu: [
     {
       key: 'order',
       moduleType: 'iframe',
       iframeConfig: {
-        path: 'www.baidu.com',
+        path: 'https://cn.vuejs.org',
       },
     },
     {

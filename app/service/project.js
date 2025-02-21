@@ -4,7 +4,7 @@ module.exports = (app) => {
   return class ProjectService extends BaseService {
     /**
      * 根据projKey获取项目配置
-     * @param {object}  projKey 项目key
+     * @param {Object}  projKey 项目key
      */
     async get({ projKey }) {
       const projectConfig = modelList.find((item) => item.project[projKey])?.project[projKey];
@@ -12,7 +12,7 @@ module.exports = (app) => {
     }
     /**
      * 获取当前projectkey对应模型下的项目列表，若无则全量获取
-     * @param {object} projKey 项目key
+     * @param {Object} projKey 项目key
      */
     async getList({ projKey }) {
       const projectList = modelList.reduce((preList, item) => {

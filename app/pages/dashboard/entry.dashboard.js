@@ -3,35 +3,35 @@ import boot from '@pages/boot';
 const routes = [];
 //头部菜单
 routes.push({
-  path: '/iframe',
+  path: '/view/dashboard/iframe',
   component: () => import('./complex-view/iframe-view/iframe-view.vue'),
 });
 routes.push({
-  path: '/schema',
+  path: '/view/dashboard/schema',
   component: () => import('./complex-view/schema-view/schema-view.vue'),
 });
 // custom 自定义路由
 routes.push({
-  path: '/todo',
+  path: '/view/dashboard/todo',
   component: () => import('./todo/todo.vue'),
 });
 
 //左侧菜单
 routes.push({
-  path: '/sider',
+  path: '/view/dashboard/sider/',
   component: () => import('./complex-view/sider-view/sider-view.vue'),
   children: [
     {
-      path: '/iframe',
+      path: 'iframe',
       component: () => import('./complex-view/iframe-view/iframe-view.vue'),
     },
     {
-      path: '/schema',
+      path: 'schema',
       component: () => import('./complex-view/schema-view/schema-view.vue'),
     },
     // custom 自定义路由
     {
-      path: '/todo',
+      path: 'todo',
       component: () => import('./todo/todo.vue'),
     },
   ],
@@ -39,7 +39,7 @@ routes.push({
 
 // 左侧兜底策略
 routes.push({
-  path: '/sider/:chapters+',
+  path: '/view/dashboard/sider/:chapters+',
   component: () => import('./complex-view/sider-view/sider-view.vue'),
 });
 

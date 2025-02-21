@@ -2,12 +2,12 @@ const md5 = require('md5');
 
 /**
  * api合法性校验
- * @param {object} app koa实例
+ * @param {Object} app koa实例
  */
 module.exports = (app) => {
   return async (ctx, next) => {
     //只处理api接口签名校验
-    if (ctx.path.indexOf('/api') == -1) {
+    if (ctx.path.indexOf('/api/') == -1) {
       return await next();
     }
     const { path, method } = ctx;

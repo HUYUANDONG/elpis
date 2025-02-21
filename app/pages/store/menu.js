@@ -10,8 +10,8 @@ export const useMenuStore = defineStore('menu', () => {
   };
   /**
    * 找出菜单目录
-   * @param {*} {key,value}  搜索字段 搜索值
-   * @param {*} mList 菜单列表
+   * @param {{key:string,value:string}} {key,value}  搜索字段 搜索值
+   * @param {Array} mList 菜单列表
    * @returns 返回找到的菜单目录
    */
   const findMenuItem = ({ key, value }, mList = menuList.value) => {
@@ -35,9 +35,22 @@ export const useMenuStore = defineStore('menu', () => {
       }
     }
   };
+  /**
+   * 找出第一个菜单
+   * @param {Array} mList
+   */
+  const findFirstMenuItem = (mList = menuList.value) => {
+    if (!mList || !mList.length) return;
+    let firstMenuItem = mList[0];
+    if (firstMenuItem.subMenu && firstMenuItem.subMenu.length > 0) {
+      firstMenuItem = findFirstMenuItem(firstMenuItem.subMenu);
+    }
+    return firstMenuItem;
+  };
   return {
     menuList,
     setMenuList,
     findMenuItem,
+    findFirstMenuItem,
   };
 });

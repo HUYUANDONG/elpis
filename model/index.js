@@ -48,15 +48,14 @@ const projectExtendModel = (model, project) => {
  *   }]
  */
 module.exports = (app) => {
-  const modelList = [];
-  //遍历当前文件夹，构造模型数据结构，挂载到modelList
-  const modelParh = path.resolve(app.baseDir, `.${sep}model`);
-  const fileList = glob.sync(path.resolve(modelParh, `.${sep}**${sep}**.js`));
-  fileList.forEach((file) => {
-    if (file.indexOf('index.js') > -1) {
-      return;
-    }
-    //区分配置类型 project model
+  const modelList = []
+
+  // 遍历当前文件夹，构造模型数据结构，挂载在 modelList 上
+  const modelPath = path.resolve(app.baseDir, `.${sep}model`)
+  const fileList = glob.sync(path.resolve(modelPath, `.${sep}**${sep}**.js`))
+
+  fileList.forEach(file => {
+    if (file.indexOf('index.js') > -1) { return }
     const type = file.indexOf(`${sep}project${sep}`) > -1 ? 'project' : 'model';
     if (type === 'project') {
       const modelKey = file.match(/\/model\/(.*?)\/project/)?.[1];
@@ -86,16 +85,18 @@ module.exports = (app) => {
       modelItem.model = require(path.resolve(file));
       modelItem.model.key = modelKey; // 注入modelKey
     }
-    // 数据的进一步处理：project 继承 model
-    modelList.forEach((item) => {
-      const { model, project } = item;
-      if (!project) {
-        return;
-      }
-      Object.keys(project).forEach((projectKey) => {
-        project[projectKey] = projectExtendModel(model, project[projectKey]);
-      });
+  })
+
+  // 数据的进一步处理：project 继承 model
+  modelList.forEach((item) => {
+    const { model, project } = item;
+    if (!project) {
+      return;
+    }
+    Object.keys(project).forEach((projectKey) => {
+      project[projectKey] = projectExtendModel(model, project[projectKey]);
     });
   });
-  return modelList;
-};
+
+  return modelList
+}

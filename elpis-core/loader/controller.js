@@ -3,7 +3,7 @@ const glob = require('glob');
 const { sep } = path;
 /**
  * controller loader
- * @param {object} app koa实例
+ * @param {Object} app koa实例
  *
  * 加载所有controller,可通过app.controller.${目录}.${文件}访问
  *

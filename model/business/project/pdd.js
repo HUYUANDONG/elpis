@@ -1,7 +1,7 @@
 module.exports = {
   name: '拼多多',
   desc: '拼多多电商系统',
-  homePage: '/todo?proj_key=pdd&key=product',
+  homePage: '/schema?proj_key=pdd&key=product',
   menu: [
     {
       key: 'product',
@@ -10,6 +10,11 @@ module.exports = {
     {
       key: 'client',
       name: '客户管理(PDD)',
+      moduleType: 'schema',
+      schemaConfig: {
+        api: '/api/client',
+        schema: {},
+      },
     },
     {
       key: 'data',
@@ -33,8 +38,43 @@ module.exports = {
             menuType: 'module',
             moduleType: 'iframe',
             iframeConfig: {
-              path: 'www.baidu.com',
+              path: 'https://cn.vuejs.org',
             },
+          },
+          {
+            key: 'categories',
+            name: '分类数据',
+            menuType: 'group',
+            subMenu: [
+              {
+                key: 'category-1',
+                name: '一级分类',
+                menuType: 'module',
+                moduleType: 'custom',
+                customConfig: {
+                  path: '/todo',
+                },
+              },
+              {
+                key: 'category-2',
+                name: '二级分类',
+                menuType: 'module',
+                moduleType: 'custom',
+                customConfig: {
+                  path: '/todo',
+                },
+              },
+              {
+                key: 'tags',
+                name: '标签管理',
+                menuType: 'module',
+                moduleType: 'schema',
+                schemaConfig: {
+                  api: '/api/tags',
+                  schema: {},
+                },
+              },
+            ],
           },
         ],
       },
@@ -46,7 +86,7 @@ module.exports = {
 
       moduleType: 'iframe',
       iframeConfig: {
-        path: 'www.baidu.com',
+        path: 'https://cn.vuejs.org',
       },
     },
   ],

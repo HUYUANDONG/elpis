@@ -3,7 +3,7 @@ const glob = require('glob');
 const { sep } = path;
 /**
  * extend loader
- * @param {object} app koa实例
+ * @param {Object} app koa实例
  *
  * 加载所有extend,可通过app.${文件}访问
  *

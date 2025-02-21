@@ -3,7 +3,7 @@ const { sep } = path;
 /**
  * config loader
  *
- * @param {object} app  koa实例
+ * @param {Object} app  koa实例
  *
  * 配置文件 区分环境 本地/测试/生产 ,通过env环境读取不同的env配置文件
  * 通过config.env覆盖默认的config.default 加载到app.config中
