@@ -75,6 +75,7 @@ const dashboardConfig = {
             },
             // ...
           },
+          required: [], // 必填字段
         },
 
         tableConfig: {
@@ -83,7 +84,7 @@ const dashboardConfig = {
               label: '', // 按钮名称
               eventKey: '', // 事件名
               eventOption: {
-                // 当eventkey为showComponent时
+                // 当eventKey为showComponent时
                 comName: '', // 组件名称
                 //
               }, // 按钮事件配置
@@ -95,13 +96,13 @@ const dashboardConfig = {
               label: '', // 按钮名称
               eventKey: '', // 事件名
               eventOption: {
-                // 当eventkey为remove时
+                // 当eventKey为remove时
                 params: {
                   // paramKey 参数的健值
                   // rowValueKey 参数值（当格式为schema::tableKey的时候，到table中找响应字段 => user_id::schema::user_id）
                   paramKey: rowValueKey,
                 },
-                // 当eventkey为showComponent时
+                // 当eventKey为showComponent时
                 comName: '', // 组件名称
               }, // 按钮事件配置
               ...elButtonConfig, // 标准el-button配置
