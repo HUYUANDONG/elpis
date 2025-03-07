@@ -58,7 +58,13 @@ const onTableOperate = ({ btnConfig, rowData }) => {
     EventHanderMap[eventKey]({ btnConfig, rowData });
   }
 };
-const onComponentCommand = () => {};
+// 响应组件事件
+const onComponentCommand = (data) => {
+  const { event } = data;
+  if (event == 'loadTableData') {
+    tablePanelRef.value.loadTableData();
+  }
+};
 </script>
 <style lang="less" scoped>
 .schema-view {

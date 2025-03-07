@@ -12,8 +12,40 @@ module.exports = {
     },
   },
   '/api/proj/product': {
+    post: {
+      body: {
+        type: 'object',
+        properties: {
+          name: { type: 'string' },
+          price: { type: 'number' },
+          stock: { type: 'number' },
+        },
+        required: ['name'],
+      },
+    },
+    put: {
+      body: {
+        type: 'object',
+        properties: {
+          id: { type: 'string' },
+          name: { type: 'string' },
+          price: { type: 'number' },
+          stock: { type: 'number' },
+        },
+        required: ['id', 'name'],
+      },
+    },
     delete: {
       body: {
+        type: 'object',
+        properties: {
+          id: { type: 'string' },
+        },
+        required: ['id'],
+      },
+    },
+    get: {
+      query: {
         type: 'object',
         properties: {
           id: { type: 'string' },

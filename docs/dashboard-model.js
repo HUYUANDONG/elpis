@@ -55,22 +55,34 @@ const dashboardConfig = {
               // 字段在search-bar配置
               searchOption: {
                 ...elComponentConfig, // 标准el-component-column配置
-                comtype: '', // 组件类型 input/select/datepicker/...
+                comType: '', // 组件类型 input/select/datepicker/...
                 default: '', // 默认值
-                //  当comtype == select
+                //  当comType == select
                 enumList: [], // 枚举值
-                //  当comtype == dynamic select
+                //  当comType == dynamic select
                 api: '', //接口地址
               },
-              // 字段在不同ccomponentsConfig配置 例如create-form
+              // 字段在不同componentsConfig配置 例如create-form
               createFormOption: {
                 ...elTableColumnConfig, // 标准el-table-column配置
-                comtype: '', // 组件类型 input/select/datepicker/
+                comType: '', // 组件类型 input/select/datepicker/
                 visible: true, // 是否显示 (默认true)
                 disabled: false, // 是否禁用
                 default: '', // 默认值
-                //  当comtype == select
+                //  当comType == select
                 enumList: [], // 枚举值
+              },
+              editFormOption: {
+                ...elTableColumnConfig, // 标准el-table-column配置
+                comType: '', // 组件类型 input/select/datepicker/
+                visible: true, // 是否显示 (默认true)
+                disabled: false, // 是否禁用
+                default: '', // 默认值
+                //  当comType == select
+                enumList: [], // 枚举值
+              },
+              detailPanelOption: {
+                ...elTableColumnConfig, // 标准el-table-column配置
               },
             },
             // ...
@@ -116,8 +128,20 @@ const dashboardConfig = {
             title: '', // 表单标题
             saveBtnText: '', // 保存按钮名称
           },
+          // edit-form  表单相关配置
+          editForm: {
+            mainKey: '', // 表单主键 （userId，id）唯一标识要修改的对象
+            title: '', // 表单标题
+            saveBtnText: '', // 保存按钮名称
+          },
+          // detail-panel  详情面板相关配置
+          detailPanel: {
+            mainKey: '', // 主键 （userId，id）
+            title: '', // 标题
+          },
           // ...支持用户自定义拓展
-        }, // 动态组件相关配置
+        },
+        // 动态组件相关配置
       },
     },
   ],

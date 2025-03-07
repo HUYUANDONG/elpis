@@ -3,8 +3,8 @@
     <!-- 动态组件区域 -->
     <el-form-item v-for="(schemaItem, key) in schema.properties" :key="key" :label="schemaItem.label">
       <component
-        :is="SearchItemConfig[schemaItem.option?.comtype]?.component"
-        :ref="searchComList"
+        :is="SearchItemConfig[schemaItem.option?.comType]?.component"
+        ref="searchComList"
         :schema="schemaItem"
         :schema-key="key"
         @load="handleChildLoad"
@@ -33,7 +33,7 @@ const props = defineProps({
             label: '', // 字段名称
             option: {
               ...elComponentConfig, // 标准el-component-column配置
-              comtype:'', // 组件类型 input/select/datepicker/
+              comType:'', // 组件类型 input/select/datepicker/
               default:'',// 默认值
             },
           },

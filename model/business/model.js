@@ -12,17 +12,35 @@ module.exports = {
         schema: {
           type: 'object',
           properties: {
+            id: {
+              type: 'string',
+              label: 'ID',
+              tableOption: {
+                width: 100,
+                'show-overflow-tooltip': true,
+              },
+            },
             name: {
               type: 'string',
               label: '商品名称',
+              minLength: 2,
+              maxLength: 10,
               tableOption: {
                 width: 100,
                 'show-overflow-tooltip': true,
               },
               searchOption: {
-                comtype: 'dynamicSelect',
+                comType: 'dynamicSelect',
                 api: '/api/proj/product_enum/list',
               },
+              createFormOption: {
+                comType: 'input',
+                default: '哲哥牛逼!!!!!!',
+              },
+              editFormOption: {
+                comType: 'input',
+              },
+              detailPanelOption: {},
             },
             price: {
               type: 'number',
@@ -31,12 +49,19 @@ module.exports = {
                 width: 100,
               },
               searchOption: {
-                comtype: 'select',
+                comType: 'select',
                 emunList: [
                   { label: '100', value: 100 },
                   { label: '200', value: 200 },
                 ],
               },
+              createFormOption: {
+                comType: 'inputNumber',
+              },
+              editFormOption: {
+                comType: 'inputNumber',
+              },
+              detailPanelOption: {},
             },
             stock: {
               type: 'number',
@@ -45,18 +70,35 @@ module.exports = {
                 width: 100,
               },
               searchOption: {
-                comtype: 'input',
+                comType: 'input',
               },
+              createFormOption: {
+                comType: 'select',
+                emunList: [
+                  { label: '100', value: 100 },
+                  { label: '200', value: 200 },
+                ],
+              },
+              editFormOption: {
+                comType: 'select',
+                emunList: [
+                  { label: '100', value: 100 },
+                  { label: '200', value: 200 },
+                ],
+              },
+              detailPanelOption: {},
             },
             create_time: {
               type: 'string',
               label: '创建时间',
               tableOption: {},
               searchOption: {
-                comtype: 'dateRange',
+                comType: 'dateRange',
               },
+              detailPanelOption: {},
             },
           },
+          required: ['name'],
         },
         tableConfig: {
           headerButtons: [
@@ -72,9 +114,19 @@ module.exports = {
           ],
           rowButtons: [
             {
+              label: '详情',
+              eventKey: 'showComponent',
+              eventOption: {
+                comName: 'detailPanel',
+              },
+            },
+            {
               label: '编辑',
               eventKey: 'showComponent',
               type: 'primary',
+              eventOption: {
+                comName: 'editForm',
+              },
             },
             {
               label: '删除',
@@ -92,6 +144,15 @@ module.exports = {
           createForm: {
             title: '添加商品',
             saveBtnText: '添加商品',
+          },
+          editForm: {
+            mainKey: 'id',
+            title: '编辑商品',
+            saveBtnText: '编辑商品',
+          },
+          detailPanel: {
+            mainKey: 'id',
+            title: '商品详情',
           },
         },
       },

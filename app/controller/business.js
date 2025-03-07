@@ -45,6 +45,30 @@ module.exports = (app) => {
       const { id } = ctx.request.body;
       this.success(ctx, { id });
     }
+    /**
+     * 创建商品
+     * @param {Object} ctx
+     */
+    create(ctx) {
+      const { name, price, stock } = ctx.request.body;
+      this.success(ctx, { id: Date.now(), name, price, stock });
+    }
+    /**
+     * 更新商品
+     * @param {Object} ctx
+     */
+    update(ctx) {
+      const { id, name, price, stock } = ctx.request.body;
+      this.success(ctx, { id, name, price, stock });
+    }
+    /**
+     * 获取商品
+     * @param {Object} ctx
+     */
+    get(ctx) {
+      const { id } = ctx.request.query;
+      this.success(ctx, { id, name: `${ctx.projKey}-商品1`, price: 100, stock: 100 });
+    }
 
     getProductEnumList(ctx) {
       this.success(ctx, [
