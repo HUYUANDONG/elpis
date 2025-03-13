@@ -2,13 +2,18 @@
   <el-form v-if="schema && schema.properties" inline class="schema-search-bar">
     <!-- 动态组件区域 -->
     <el-form-item v-for="(schemaItem, key) in schema.properties" :key="key" :label="schemaItem.label">
-      <component :ref="handleSearchComList" :is="SearchItemConfig[schemaItem.option?.comtype]?.component"
-        :schema="schemaItem" :schemaKey="key" @load="handleChildLoad" />
+      <component
+        :is="SearchItemConfig[schemaItem.option?.comType]?.component"
+        ref="searchComList"
+        :schema="schemaItem"
+        :schema-key="key"
+        @load="handleChildLoad"
+      />
     </el-form-item>
     <!-- 操作区域 -->
     <el-form-item>
-      <el-button type="primary" @click="search" class="search-btn">搜索</el-button>
-      <el-button @click="reset" class="reset-btn">重置</el-button>
+      <el-button type="primary" class="search-btn" @click="search"> 搜索 </el-button>
+      <el-button class="reset-btn" @click="reset"> 重置 </el-button>
     </el-form-item>
   </el-form>
 </template>
@@ -28,7 +33,7 @@ const props = defineProps({
             label: '', // 字段名称
             option: {
               ...elComponentConfig, // 标准el-component-column配置
-              comtype:'', // 组件类型 input/select/datepicker/
+              comType:'', // 组件类型 input/select/datepicker/
               default:'',// 默认值
             },
           },
@@ -38,55 +43,51 @@ const props = defineProps({
    */
   schema: {
     type: Object,
-  }
-})
+  },
+});
 
 const { schema } = toRefs(props);
 const emit = defineEmits(['load', 'search', 'reset']);
-const searchComList = ref([])
-const handleSearchComList = (el) => {
-  searchComList.value.push(el)
-}
+const searchComList = ref([]);
+
 /**
  * 获取表单数据
  */
 const getValue = () => {
-  let dtoValue = {}
+  let dtoValue = {};
   searchComList.value.forEach((component) => {
     dtoValue = {
       ...dtoValue,
-      ...component.getValue()
-    }
-  })
-  return dtoValue
-}
+      ...component.getValue(),
+    };
+  });
+  return dtoValue;
+};
 /**
  * 子组件加载计数
  */
-const childComLoadCount = ref(0)
+const childComLoadCount = ref(0);
 const handleChildLoad = () => {
-  childComLoadCount.value++
+  childComLoadCount.value++;
   if (childComLoadCount.value >= Object.keys(schema?.value?.properties ?? {}).length) {
-    emit('load', getValue())
+    emit('load', getValue());
   }
-}
+};
 const search = () => {
   emit('search', getValue());
-
-}
+};
 const reset = () => {
   searchComList.value.forEach((component) => {
-    component.reset()
-  })
+    component.reset();
+  });
   emit('reset');
-}
+};
 
 defineExpose({
   search,
   reset,
-  getValue
-})
-
+  getValue,
+});
 </script>
 <style lang="less" scoped>
 .schema-search-bar {

@@ -2,7 +2,7 @@
   <div class="schema-table">
     <el-table class="table" v-if="schema && schema.properties" :data="tableData" :loading="loading">
       <template v-for="(schemaItem, key) in schema.properties" :key="key">
-        <el-table-column v-if="schemaItem.option.visiable !== false" :prop="key" :label="schemaItem.label"
+        <el-table-column v-if="schemaItem.option.visible !== false" :prop="key" :label="schemaItem.label"
           :v-bind="schemaItem.option">
         </el-table-column>
       </template>
@@ -40,7 +40,7 @@ const props = defineProps({
           // 字段在table配置
           option: {
              ...elTableColumnConfig, // 标准el-table-column配置
-             visiable: true, // 是否显示 (默认true)
+             visible: true, // 是否显示 (默认true)
             }
           },
           // ...

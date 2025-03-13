@@ -1,3 +1,5 @@
+const { default: def } = require('ajv/dist/vocabularies/discriminator');
+
 const dashboardConfig = {
   mode: 'dashboard', //模板类型,不同类型对应不同的模板数据结构
   name: '', //名称
@@ -47,22 +49,45 @@ const dashboardConfig = {
               // 字段在table配置
               tableOption: {
                 ...elTableColumnConfig, // 标准el-table-column配置
-                visiable: true, // 是否显示 (默认true)
+                visible: true, // 是否显示 (默认true)
                 toFixed: 2, // 保留几位小数
               },
               // 字段在search-bar配置
               searchOption: {
                 ...elComponentConfig, // 标准el-component-column配置
-                comtype: '', // 组件类型 input/select/datepicker/
+                comType: '', // 组件类型 input/select/datepicker/...
                 default: '', // 默认值
-                //  当comtype == select
+                //  当comType == select
                 enumList: [], // 枚举值
-                //  当comtype == dynamic select
+                //  当comType == dynamic select
                 api: '', //接口地址
+              },
+              // 字段在不同componentsConfig配置 例如create-form
+              createFormOption: {
+                ...elTableColumnConfig, // 标准el-table-column配置
+                comType: '', // 组件类型 input/select/datepicker/
+                visible: true, // 是否显示 (默认true)
+                disabled: false, // 是否禁用
+                default: '', // 默认值
+                //  当comType == select
+                enumList: [], // 枚举值
+              },
+              editFormOption: {
+                ...elTableColumnConfig, // 标准el-table-column配置
+                comType: '', // 组件类型 input/select/datepicker/
+                visible: true, // 是否显示 (默认true)
+                disabled: false, // 是否禁用
+                default: '', // 默认值
+                //  当comType == select
+                enumList: [], // 枚举值
+              },
+              detailPanelOption: {
+                ...elTableColumnConfig, // 标准el-table-column配置
               },
             },
             // ...
           },
+          required: [], // 必填字段
         },
 
         tableConfig: {
@@ -70,7 +95,11 @@ const dashboardConfig = {
             {
               label: '', // 按钮名称
               eventKey: '', // 事件名
-              eventOption: {}, // 按钮事件配置
+              eventOption: {
+                // 当eventKey为showComponent时
+                comName: '', // 组件名称
+                //
+              }, // 按钮事件配置
               ...elButtonConfig, // 标准el-button配置
             },
           ],
@@ -79,19 +108,40 @@ const dashboardConfig = {
               label: '', // 按钮名称
               eventKey: '', // 事件名
               eventOption: {
-                // 当eventkey为remove时
+                // 当eventKey为remove时
                 params: {
                   // paramKey 参数的健值
                   // rowValueKey 参数值（当格式为schema::tableKey的时候，到table中找响应字段 => user_id::schema::user_id）
                   paramKey: rowValueKey,
                 },
+                // 当eventKey为showComponent时
+                comName: '', // 组件名称
               }, // 按钮事件配置
               ...elButtonConfig, // 标准el-button配置
             },
           ],
         }, // table配置
         searchConfig: {}, // search-bar配置
-        components: {}, // 模块组件
+        componentsConfig: {
+          // create-form  表单相关配置
+          createForm: {
+            title: '', // 表单标题
+            saveBtnText: '', // 保存按钮名称
+          },
+          // edit-form  表单相关配置
+          editForm: {
+            mainKey: '', // 表单主键 （userId，id）唯一标识要修改的对象
+            title: '', // 表单标题
+            saveBtnText: '', // 保存按钮名称
+          },
+          // detail-panel  详情面板相关配置
+          detailPanel: {
+            mainKey: '', // 主键 （userId，id）
+            title: '', // 标题
+          },
+          // ...支持用户自定义拓展
+        },
+        // 动态组件相关配置
       },
     },
   ],
