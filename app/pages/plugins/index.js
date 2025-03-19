@@ -1,4 +1,4 @@
-import { setupStore } from '@store/index';
+import { setupStore } from '@elpisStore/index';
 import ElementPlus from 'element-plus';
 
 export default {

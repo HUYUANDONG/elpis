@@ -1,28 +1,14 @@
 <template>
-  <el-drawer
-    v-model="isShow"
-    direction="rtl"
-    :size="550"
-  >
+  <el-drawer v-model="isShow" direction="rtl" :size="550">
     <template #header>
       <span>{{ title }}</span>
     </template>
     <template #default>
-      <SchemaForm
-        ref="schemaFormRef"
-        v-loading="loading"
-        :schema="components[name]?.schema"
-        :model="dtoValue"
-      />
+      <SchemaForm ref="schemaFormRef" v-loading="loading" :schema="components[name]?.schema" :model="dtoValue" />
     </template>
     <template #footer>
-      <el-button @click="close">
-        取消
-      </el-button>
-      <el-button
-        type="primary"
-        @click="save"
-      >
+      <el-button @click="close"> 取消 </el-button>
+      <el-button type="primary" @click="save">
         {{ saveBtnText }}
       </el-button>
     </template>
@@ -30,8 +16,8 @@
 </template>
 <script setup>
 import { ref, inject } from 'vue';
-import SchemaForm from '@widgets/schema-form/schema-form.vue';
-import $curl from '@common/curl';
+import SchemaForm from '@elpisWidgets/schema-form/schema-form.vue';
+import $curl from '@elpisCommon/curl';
 import { ElNotification } from 'element-plus';
 const { api, components } = inject('schemeViewData');
 const emit = defineEmits(['command']);

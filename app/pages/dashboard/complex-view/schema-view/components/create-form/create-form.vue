@@ -16,8 +16,8 @@
 </template>
 <script setup>
 import { ref, inject } from 'vue';
-import SchemaForm from '@widgets/schema-form/schema-form.vue';
-import $curl from '@common/curl';
+import SchemaForm from '@elpisWidgets/schema-form/schema-form.vue';
+import $curl from '@elpisCommon/curl';
 import { ElNotification } from 'element-plus';
 const { api, components } = inject('schemeViewData');
 const emit = defineEmits(['command']);

@@ -5,7 +5,7 @@
 </template>
 <script setup>
 import { ref, onMounted } from 'vue';
-import $curl from '@common/curl';
+import $curl from '@elpisCommon/curl';
 const { schemaKey, schema } = defineProps({
   schemaKey: String,
   schema: Object,

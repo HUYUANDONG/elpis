@@ -3,15 +3,28 @@ const glob = require('glob');
 const { VueLoaderPlugin } = require('vue-loader');
 const webpack = require('webpack');
 const HtmlWebPackPlugin = require('html-webpack-plugin');
+const merge = require('webpack-merge');
+
 /**
  * webpack 基础配置
  */
-//动态构建入口和最终渲染页面
-const pageEntries = {};
-const htmlWebPackPluginList = [];
-//获取app/pages下面的所有入口文件（entry.xxx.js）
-const entryPath = path.resolve(__dirname, '../../pages/**/entry.*.js');
-glob.sync(entryPath).forEach((file) => {
+//动态构建elpis入口和最终渲染页面
+const elpisPageEntries = {};
+const elpisHtmlWebPackPluginList = [];
+//获取elpis/app/pages下面的所有入口文件（entry.xxx.js）
+const elpisEntryPathList = path.resolve(__dirname, '../../pages/**/entry.*.js');
+glob.sync(elpisEntryPathList).forEach((file) => {
+  hanleFile(file, elpisPageEntries, elpisHtmlWebPackPluginList);
+});
+//获取业务/app/pages下面的所有入口文件（entry.xxx.js）
+const businessPageEntries = {};
+const businessHtmlWebPackPluginList = [];
+const businessEntryPathList = path.resolve(process.cwd(), './app/pages/**/entry.*.js');
+glob.sync(businessEntryPathList).forEach((file) => {
+  hanleFile(file, businessPageEntries, businessHtmlWebPackPluginList);
+});
+
+function hanleFile(file, pageEntries = {}, htmlWebPackPluginList = []) {
   const entryName = path.basename(file, '.js');
   pageEntries[entryName] = file;
   htmlWebPackPluginList.push(
@@ -24,11 +37,19 @@ glob.sync(entryPath).forEach((file) => {
       chunks: [entryName],
     }),
   );
-});
+}
 
-module.exports = {
+// 业务webpack配置
+let businessConfig = {};
+try {
+  businessConfig = require(`${process.cwd()}/app/webpack/webpack.config.js`);
+} catch (e) {
+  console.error('加载业务webpack配置失败', e);
+}
+// elpis webpack基础配置
+const elpisConfig = {
   //入口配置
-  entry: pageEntries,
+  entry: Object.assign({}, elpisPageEntries, businessPageEntries),
   //产物输出，开发和生产输出不一致，由各自的环境独立配置
   output: {},
   // 模块解析配置（决定了要加载解析哪些模块，以及用什么方式去解析）
@@ -40,10 +61,11 @@ module.exports = {
           loader: require.resolve('vue-loader'),
         },
       },
-      //仅对业务代码进行 babel 处理，加快打包速度
+      //仅对elpis和业务下的业务代码进行 babel 处理，加快打包速度
       {
         test: /\.js$/,
-        include: path.resolve(__dirname, '../../pages'),
+        // elpis 目录和业务目录
+        include: [path.resolve(__dirname, '../../pages'), path.resolve(process.cwd(), './app/pages')],
         use: {
           loader: require.resolve('babel-loader'),
         },
@@ -78,12 +100,26 @@ module.exports = {
   resolve: {
     extensions: ['.js', '.vue', '.less', '.css'],
     alias: {
-      '@pages': path.resolve(__dirname, '../../pages'), //路径别名
-      '@common': path.resolve(__dirname, '../../pages/common'),
-      '@widgets': path.resolve(__dirname, '../../pages/widgets'),
-      '@store': path.resolve(__dirname, '../../pages/store'),
-      '@plugins': path.resolve(__dirname, '../../pages/plugins'),
-      '@router': path.resolve(__dirname, '../../pages/router'),
+      vue: require.resolve('vue'),
+      '@babel/runtime/helpers/asyncToGenerator': require.resolve('@babel/runtime/helpers/asyncToGenerator'),
+      '@babel/runtime/regenerator': require.resolve('@babel/runtime/regenerator'),
+
+      '@elpisPages': path.resolve(__dirname, '../../pages'), //路径别名
+      '@elpisCommon': path.resolve(__dirname, '../../pages/common'),
+      '@elpisCurl': path.resolve(__dirname, '../../pages/common/curl.js'),
+      '@elpisUtil': path.resolve(__dirname, '../../pages/common/util.js'),
+
+      '@elpisWidgets': path.resolve(__dirname, '../../pages/widgets'),
+      '@elpisHeaderContainer': path.resolve(__dirname, '../../pages/widgets/header-container/header-container.vue'),
+      '@elpisSiderContainer': path.resolve(__dirname, '../../pages/widgets/sider-container/sider-container.vue'),
+      '@elpisSchemaTable': path.resolve(__dirname, '../../pages/widgets/schema-table/schema-table.vue'),
+      '@elpisSchemaForm': path.resolve(__dirname, '../../pages/widgets/schema-form/schema-form.vue'),
+      '@elpisSchemaSearchBar': path.resolve(__dirname, '../../pages/widgets/schema-search-bar/schema-search-bar.vue'),
+
+      '@elpisStore': path.resolve(__dirname, '../../pages/store'),
+      '@elpisPlugins': path.resolve(__dirname, '../../pages/plugins'),
+      '@elpisRouter': path.resolve(__dirname, '../../pages/router'),
+      '@elpisBoot': path.resolve(__dirname, '../../pages/boot.js'),
     },
   },
   //配置插件
@@ -105,7 +141,8 @@ module.exports = {
       _VUE_PROD_HYDRATION_MISMATCH_DETAILS_: 'false', // 禁用生产环境显示水合信息
     }),
     // 构造最终渲染的页面
-    ...htmlWebPackPluginList,
+    ...elpisHtmlWebPackPluginList,
+    ...businessHtmlWebPackPluginList,
   ],
   // webpack打包配置优化（分包、压缩、合并、tree-shaking）
   optimization: {
@@ -142,3 +179,5 @@ module.exports = {
     },
   },
 };
+
+module.exports = merge.smart(elpisConfig, businessConfig);

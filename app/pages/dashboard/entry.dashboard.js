@@ -1,5 +1,5 @@
 import dashboard from './dashboard.vue';
-import boot from '@pages/boot';
+import boot from '@elpisPages/boot';
 const routes = [];
 //头部菜单
 routes.push({

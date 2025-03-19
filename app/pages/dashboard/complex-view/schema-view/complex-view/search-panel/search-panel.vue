@@ -6,20 +6,18 @@
 
 <script setup>
 import { inject } from 'vue';
-import SchemaSearchBar from '@widgets/schema-search-bar/schema-search-bar.vue';
-const { searchSchema } = inject('schemeViewData')
+import SchemaSearchBar from '@elpisWidgets/schema-search-bar/schema-search-bar.vue';
+const { searchSchema } = inject('schemeViewData');
 const emit = defineEmits(['search']);
 const onLoad = (searchValObj) => {
-  emit('search', searchValObj)
-}
+  emit('search', searchValObj);
+};
 const onSearch = (searchValObj) => {
-  emit('search', searchValObj)
-
-}
+  emit('search', searchValObj);
+};
 const onReset = () => {
-  emit('search', {})
-
-}
+  emit('search', {});
+};
 </script>
 
 <style lang="less" scoped>

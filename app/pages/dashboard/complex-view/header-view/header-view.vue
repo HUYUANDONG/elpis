@@ -40,11 +40,11 @@
 <script setup>
 import { ref, watch, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
-import HeaderContainer from '@widgets/header-container/header-container.vue';
+import HeaderContainer from '@elpisWidgets/header-container/header-container.vue';
 import { ArrowDown } from '@element-plus/icons-vue';
 import SubMenu from './complex-view/sub-menu/sub-menu.vue';
-import { useMenuStore } from '@store/menu';
-import { useProjectStore } from '@store/project';
+import { useMenuStore } from '@elpisStore/menu';
+import { useProjectStore } from '@elpisStore/project';
 const route = useRoute();
 const menuStore = useMenuStore();
 const projectStore = useProjectStore();

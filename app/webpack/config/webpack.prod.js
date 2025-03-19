@@ -27,7 +27,8 @@ const webpackConfig = merge.smart(webpackBaseConfig, {
       // 使用 thread-loader多线程打包 提升构建性能
       {
         test: /\.js$/,
-        include: path.resolve(__dirname, '../../pages'),
+        // elpis 目录和业务目录
+        include: [path.resolve(__dirname, '../../pages'), path.resolve(process.cwd(), './app/pages')],
         use: [
           {
             loader: require.resolve('thread-loader'), //thread-loader 放置在其他 loader 之前。放置在此 loader 之后的 loader 会在一个独立的 worker 池中运行。

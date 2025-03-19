@@ -20,7 +20,7 @@
 
 <script setup>
 import { ref, inject } from 'vue';
-import $curl from '@common/curl';
+import $curl from '@elpisCommon/curl';
 
 const { api, components } = inject('schemeViewData');
 const name = ref('detailPanel');

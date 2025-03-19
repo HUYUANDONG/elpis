@@ -2,7 +2,7 @@
   <el-config-provider :locale="zhCn">
     <HeaderView :proj-name="projName" @menu-select="onMenuSelect">
       <template #main-content>
-        <router-view></router-view>
+        <router-view />
       </template>
     </HeaderView>
   </el-config-provider>
@@ -12,9 +12,9 @@ import zhCn from 'element-plus/es/locale/lang/zh-cn';
 import HeaderView from './complex-view/header-view/header-view.vue';
 import { onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import $curl from '@common/curl';
-import { useMenuStore } from '@store/menu';
-import { useProjectStore } from '@store/project';
+import $curl from '@elpisCommon/curl';
+import { useMenuStore } from '@elpisStore/menu';
+import { useProjectStore } from '@elpisStore/project';
 
 const route = useRoute();
 const router = useRouter();
@@ -73,7 +73,7 @@ const onMenuSelect = (menuItem) => {
     custom: customConfig?.path,
   };
   router.push({
-    path: '/view/dashboard'+pathMap[moduleType],
+    path: '/view/dashboard' + pathMap[moduleType],
     query: {
       proj_key: route.query.proj_key,
       key,

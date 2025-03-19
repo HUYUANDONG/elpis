@@ -1,9 +1,9 @@
 import { createApp } from 'vue';
 import 'element-plus/theme-chalk/index.css';
 import 'element-plus/theme-chalk/dark/css-vars.css';
-import '@pages/assets/style/custom.css';
-import setupPlugins from '@plugins/index';
-import { setupRouter } from '@router/index';
+import '@elpisPages/assets/style/custom.css';
+import setupPlugins from '@elpisPlugins/index';
+import { setupRouter } from '@elpisRouter/index';
 
 /**
  * vue页面主入口 用于启动vue
