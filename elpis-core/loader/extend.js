@@ -14,11 +14,21 @@ const { sep } = path;
  *   => app.customExtend 访问
  */
 module.exports = (app) => {
-  //读取 app/extend下的所有文件
-  const extendPath = path.resolve(app.bussinessPath, `.${sep}extend`);
-  const fileList = glob.sync(path.resolve(extendPath, `.${sep}**${sep}*.js`));
-  //遍历所有文件，将内容加载到app下
-  fileList.forEach((file) => {
+  //读取 elpis/app/extend下的所有文件
+  const elpisExtendPath = path.resolve(__dirname, `..${sep}..${sep}app${sep}extend`);
+  const elpisFileList = glob.sync(path.resolve(elpisExtendPath, `.${sep}**${sep}*.js`));
+  elpisFileList.forEach((file) => {
+    handleFile(file);
+  });
+  //读取 业务/app/extend下的所有文件
+  const businessExtendPath = path.resolve(app.bussinessPath, `.${sep}extend`);
+  const businessFileList = glob.sync(path.resolve(businessExtendPath, `.${sep}**${sep}*.js`));
+  businessFileList.forEach((file) => {
+    handleFile(file);
+  });
+
+  //将内容加载到app下
+  function handleFile(file) {
     //读取文件路径
     let name = path.resolve(file);
     //截取路径，app/extend/custom-extend.js => custom-extend
@@ -33,5 +43,5 @@ module.exports = (app) => {
     }
     //挂载 extend 到 app上
     app[name] = require(path.resolve(file))(app);
-  });
+  }
 };

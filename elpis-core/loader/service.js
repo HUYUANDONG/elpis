@@ -17,21 +17,27 @@ const { sep } = path;
  *   => app.service.customMudule.customService
  */
 module.exports = (app) => {
-  //读取 app/service/**/*.js 下的所有文件
-  const servicePath = path.resolve(app.bussinessPath, `.${sep}service`);
-  const fileList = glob.sync(path.resolve(servicePath, `.${sep}**${sep}*.js`));
-  //遍历所有文件，将内容加载到app/service下
   const service = {};
-  fileList.forEach((file) => {
+  //读取 elpis/app/service/**/*.js 下的所有文件
+  const elpisServicePath = path.resolve(__dirname, `..${sep}..${sep}app${sep}service`);
+  const elpisFileList = glob.sync(path.resolve(elpisServicePath, `.${sep}**${sep}*.js`));
+  elpisFileList.forEach((file) => {
+    handleFile(file);
+  });
+  //读取 业务根目录/app/service/**/*.js 下的所有文件
+  const businessServicePath = path.resolve(app.bussinessPath, `.${sep}service`);
+  const businessFileList = glob.sync(path.resolve(businessServicePath, `.${sep}**${sep}*.js`));
+  businessFileList.forEach((file) => {
+    handleFile(file);
+  });
+  //将内容加载到app/service下
+  function handleFile(file) {
     //读取文件路径
     let name = path.resolve(file);
-
     //截取路径，app/service/custom-mudule/custom-service.js => custom-mudule/custom-service
     name = name.substring(name.lastIndexOf(`service${sep}`) + `service${sep}`.length, name.lastIndexOf('.'));
-
     //将 '-' 命名替换成驼峰命名 custom-mudule/custom-service=> customMudule/customService
     name = name.replace(/[_-][a-z]/gi, (s) => s.substring(1).toUpperCase());
-
     //挂载service到内存对象app中
     let tempService = service;
     const names = name.split(sep);
@@ -47,6 +53,6 @@ module.exports = (app) => {
         tempService = tempService[item];
       }
     });
-  });
+  }
   app.service = service;
 };

@@ -52,12 +52,17 @@ module.exports = {
     //加载extend
     extendLoader(app);
     console.log('extendLoader is done');
-    //注册全局中间件(app/middleware.js)
+    //注册全局elpis中间件
+    const elpisMiddlewarePath = path.resolve(__dirname, `..${sep}app${sep}middleware.js`);
+    const elpisMiddleware = require(elpisMiddlewarePath);
+    elpisMiddleware(app);
+    console.log('global elpis middleware is done');
+    //注册全局业务中间件(app/middleware.js)
     try {
       require(path.resolve(app.bussinessPath, `.${sep}middleware.js`))(app);
-      console.log('global middleware is done');
+      console.log('global business middleware is done');
     } catch (e) {
-      console.log('[exception]  global middleware.js is not find');
+      console.log('[exception]  global business middleware.js is not find');
     }
     //注册路由(需中间件先处理)
     routerLoader(app);

@@ -6,7 +6,7 @@ module.exports = (app) => {
      */
     async renderPage(ctx) {
       await ctx.render(`dist/entry.${ctx.params.page}`, {
-        projKey:ctx.query?.proj_key,
+        projKey: ctx.query?.proj_key,
         name: app.options?.name,
         env: app.env.get(),
         options: JSON.stringify(app.options),

@@ -17,13 +17,23 @@ const { sep } = path;
  *   => app.middlewares.customMudule.customMiddleware
  */
 module.exports = (app) => {
-  //读取 app/middleware/**/*.js 下的所有文件
-  const middlewarePath = path.resolve(app.bussinessPath, `.${sep}middleware`);
-  const fileList = glob.sync(path.resolve(middlewarePath, `.${sep}**${sep}*.js`));
-  //遍历所有文件，将内容加载到app/middlewares下
   const middlewares = {};
-  fileList.forEach((file) => {
-    //读取文件路径
+
+  //读取elpis/app/middleware/**/*.js 下的所有文件
+  const elpisMiddlewarePath = path.resolve(__dirname, `..${sep}..${sep}app${sep}middleware`);
+  const elpisFileList = glob.sync(path.resolve(elpisMiddlewarePath, `.${sep}**${sep}*.js`));
+  elpisFileList.forEach((file) => {
+    handleFile(file);
+  });
+
+  //读取业务根目录/app/middleware/**/*.js 下的所有文件
+  const businessMiddlewarePath = path.resolve(app.bussinessPath, `.${sep}middleware`);
+  const businessFileList = glob.sync(path.resolve(businessMiddlewarePath, `.${sep}**${sep}*.js`));
+  businessFileList.forEach((file) => {
+    handleFile(file);
+  });
+  //将内容加载到app/middlewares下
+  function handleFile(file) {
     let name = path.resolve(file);
 
     //截取路径，app/middleware/custom-mudule/custom-middleware.js => custom-mudule/custom-middleware
@@ -46,6 +56,7 @@ module.exports = (app) => {
         tempMiddleware = tempMiddleware[item];
       }
     });
-  });
+  }
+
   app.middlewares = middlewares;
 };

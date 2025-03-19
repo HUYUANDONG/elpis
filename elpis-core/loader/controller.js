@@ -17,12 +17,23 @@ const { sep } = path;
  *   => app.controller.customMudule.customController
  */
 module.exports = (app) => {
-  //读取 app/controller/**/*.js 下的所有文件
-  const controllerPath = path.resolve(app.bussinessPath, `.${sep}controller`);
-  const fileList = glob.sync(path.resolve(controllerPath, `.${sep}**${sep}*.js`));
-  //遍历所有文件，将内容加载到app/controller下
   const controller = {};
-  fileList.forEach((file) => {
+
+  //读取 elpis/app/controller/**/*.js 下的所有文件
+  const elpisControllerPath = path.resolve(__dirname, `..${sep}..${sep}app${sep}controller`);
+  const elpisFileList = glob.sync(path.resolve(elpisControllerPath, `.${sep}**${sep}*.js`));
+  elpisFileList.forEach((file) => {
+    handleFile(file);
+  });
+
+  //读取 业务根目录/app/controller/**/*.js 下的所有文件
+  const businessControllerPath = path.resolve(app.bussinessPath, `.${sep}controller`);
+  const businessFileList = glob.sync(path.resolve(businessControllerPath, `.${sep}**${sep}*.js`));
+  businessFileList.forEach((file) => {
+    handleFile(file);
+  });
+  //将内容加载到app/controller下
+  function handleFile(file) {
     //读取文件路径
     let name = path.resolve(file);
 
@@ -47,6 +58,6 @@ module.exports = (app) => {
         tempController = tempController[item];
       }
     });
-  });
+  }
   app.controller = controller;
 };

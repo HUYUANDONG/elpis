@@ -16,10 +16,13 @@ Object.keys(webpackBaseConfig.entry).forEach((key) => {
   if (!key.indexOf('vendor') != -1) {
     webpackBaseConfig.entry[key] = [
       webpackBaseConfig.entry[key],
-      `webpack-hot-middleware/client?path=http://${DEV_SERVER_CONFIG.HOST}:${DEV_SERVER_CONFIG.PORT}/${DEV_SERVER_CONFIG.HMR_PATH}&timeout=${DEV_SERVER_CONFIG.TIMEOUT}&reload=true`,
+      `${require.resolve('webpack-hot-middleware/client')}?path=http://${DEV_SERVER_CONFIG.HOST}:${
+        DEV_SERVER_CONFIG.PORT
+      }/${DEV_SERVER_CONFIG.HMR_PATH}&timeout=${DEV_SERVER_CONFIG.TIMEOUT}&reload=true`,
     ];
   }
 });
+
 // 开发环境webpack配置
 const webpackConfig = merge.smart(webpackBaseConfig, {
   //指定开发环境
@@ -30,6 +33,7 @@ const webpackConfig = merge.smart(webpackBaseConfig, {
   output: {
     filename: 'js/[name]_[contenthash:8].bundle.js',
     path: path.resolve(process.cwd(), './app/public/dist/dev/'), //输出文件存储路径
+
     publicPath: `http://${DEV_SERVER_CONFIG.HOST}:${DEV_SERVER_CONFIG.PORT}/public/dist/dev/`, // 外部资源公共路径
     globalObject: 'this',
   },
@@ -37,11 +41,11 @@ const webpackConfig = merge.smart(webpackBaseConfig, {
     rules: [
       {
         test: /\.css$/,
-        use: ['style-loader', 'css-loader'],
+        use: [require.resolve('style-loader'), require.resolve('css-loader')],
       },
       {
         test: /\.less$/,
-        use: ['style-loader', 'css-loader', 'less-loader'],
+        use: [require.resolve('style-loader'), require.resolve('css-loader'), require.resolve('less-loader')],
       },
     ],
   },

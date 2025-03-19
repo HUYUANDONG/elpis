@@ -10,7 +10,7 @@ const HtmlWebPackPlugin = require('html-webpack-plugin');
 const pageEntries = {};
 const htmlWebPackPluginList = [];
 //获取app/pages下面的所有入口文件（entry.xxx.js）
-const entryPath = path.resolve(process.cwd(), './app/pages/**/entry.*.js');
+const entryPath = path.resolve(__dirname, '../../pages/**/entry.*.js');
 glob.sync(entryPath).forEach((file) => {
   const entryName = path.basename(file, '.js');
   pageEntries[entryName] = file;
@@ -19,7 +19,7 @@ glob.sync(entryPath).forEach((file) => {
       // 产物（最终模板）输出路径
       filename: path.resolve(process.cwd(), './app/public/dist/', `${entryName}.tpl`),
       //指定要使用的模板文件
-      template: path.resolve(process.cwd(), './app//view/entry.tpl'),
+      template: path.resolve(__dirname, '../../view/entry.tpl'),
       // 要注入的代码块
       chunks: [entryName],
     }),
@@ -37,15 +37,15 @@ module.exports = {
       {
         test: /\.vue$/,
         use: {
-          loader: 'vue-loader',
+          loader: require.resolve('vue-loader'),
         },
       },
       //仅对业务代码进行 babel 处理，加快打包速度
       {
         test: /\.js$/,
-        include: path.resolve(process.cwd(), './app/pages'),
+        include: path.resolve(__dirname, '../../pages'),
         use: {
-          loader: 'babel-loader',
+          loader: require.resolve('babel-loader'),
         },
       },
 
@@ -53,7 +53,7 @@ module.exports = {
         test: /\.(png|jpe?g|gif|svg)(\?.+)?$/,
         use: [
           {
-            loader: 'url-loader',
+            loader: require.resolve('url-loader'),
             options: {
               limit: 8 * 1024, // 8KB 以下的图片会转为 base64，小于8kb嵌入代码,减少http请求，也可使用webpack5内置的asset模块处理资源文件
               fallback: require.resolve('file-loader'), // 超过限制后由 file-loader 处理
@@ -66,7 +66,7 @@ module.exports = {
       },
       {
         test: /\.(woff|woff2|eot|ttf|otf)(\?\S*)?$/,
-        loader: 'file-loader',
+        loader: require.resolve('file-loader'),
         options: {
           name: '[name]_[contenthash:8].bundle.[ext]', // 输出文件的命名规则
           outputPath: 'fonts/', // 输出到 fonts 目录
@@ -78,12 +78,12 @@ module.exports = {
   resolve: {
     extensions: ['.js', '.vue', '.less', '.css'],
     alias: {
-      '@pages': path.resolve(process.cwd(), './app/pages'), //路径别名
-      '@common': path.resolve(process.cwd(), './app/pages/common'),
-      '@widgets': path.resolve(process.cwd(), './app/pages/widgets'),
-      '@store': path.resolve(process.cwd(), './app/pages/store'),
-      '@plugins': path.resolve(process.cwd(), './app/pages/plugins'),
-      '@router': path.resolve(process.cwd(), './app/pages/router'),
+      '@pages': path.resolve(__dirname, '../../pages'), //路径别名
+      '@common': path.resolve(__dirname, '../../pages/common'),
+      '@widgets': path.resolve(__dirname, '../../pages/widgets'),
+      '@store': path.resolve(__dirname, '../../pages/store'),
+      '@plugins': path.resolve(__dirname, '../../pages/plugins'),
+      '@router': path.resolve(__dirname, '../../pages/router'),
     },
   },
   //配置插件

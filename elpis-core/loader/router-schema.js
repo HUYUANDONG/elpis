@@ -17,16 +17,26 @@ const { sep } = path;
  * }
  */
 module.exports = (app) => {
-  //获取app/router-schema下的所有文件
-  const routerSchemaPath = path.resolve(app.bussinessPath, `.${sep}router-schema`);
-  const fileList = glob.sync(path.resolve(routerSchemaPath, `.${sep}**${sep}*.js`));
-  // 注册所有routeSchema ,可以通过app.routerSchema访问
   let routerSchema = {};
-  fileList.forEach((file) => {
+
+  //获取elpis/app/router-schema下的所有文件
+  const elpisRouterSchemaPath = path.resolve(__dirname, `..${sep}..${sep}app${sep}router-schema`);
+  const elpisFileList = glob.sync(path.resolve(elpisRouterSchemaPath, `.${sep}**${sep}*.js`));
+  elpisFileList.forEach((file) => {
+    handleFile(file);
+  });
+  //获取业务根目录/app/router-schema下的所有文件
+  const businessRouterSchemaPath = path.resolve(app.bussinessPath, `.${sep}router-schema`);
+  const businessFileList = glob.sync(path.resolve(businessRouterSchemaPath, `.${sep}**${sep}*.js`));
+  businessFileList.forEach((file) => {
+    handleFile(file);
+  });
+  // 注册所有routeSchema ,可以通过app.routerSchema访问
+  function handleFile(file) {
     routerSchema = {
       ...routerSchema,
       ...require(path.resolve(file)),
     };
-  });
+  }
   app.routerSchema = routerSchema;
 };

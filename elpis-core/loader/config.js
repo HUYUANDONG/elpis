@@ -15,19 +15,23 @@ const { sep } = path;
  * config.prod.js 生产
  */
 module.exports = (app) => {
-  //获取config目录，config在根目录下
-  const configPath = path.resolve(app.baseDir, `.${sep}config`);
-  //读取config.default
-  let defaultConfig = {};
+  //elpis config目录以及相关文件
+  const elpisConfigPath = path.resolve(__dirname, `..${sep}..${sep}config`);
+  let defaultConfig = require(path.resolve(elpisConfigPath, `.${sep}config.default.js`));
+  //获取业务config目录，config在根目录下
+  const businessConfigPath = path.resolve(process.cwd(), `.${sep}config`);
   try {
-    defaultConfig = require(path.resolve(configPath, `.${sep}config.default.js`));
+    defaultConfig = {
+      ...defaultConfig,
+      ...require(path.resolve(businessConfigPath, `.${sep}config.default.js`)),
+    };
   } catch (error) {
     console.log('[exception] config.default.js not found');
   }
   //获取config.env
   let envConfig = {};
   try {
-    envConfig = require(path.resolve(configPath, `.${sep}config.${app.env.get()}.js`));
+    envConfig = require(path.resolve(businessConfigPath, `.${sep}config.${app.env.get()}.js`));
   } catch (error) {
     console.log(`[exception] config.${app.env.get()}.js not found`);
   }
