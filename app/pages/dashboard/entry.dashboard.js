@@ -1,5 +1,6 @@
 import dashboard from './dashboard.vue';
 import boot from '@elpisPages/boot';
+import businessDashboardRouterConfig from '@businessDashboardRouterConfig';
 const routes = [];
 //头部菜单
 routes.push({
@@ -10,31 +11,30 @@ routes.push({
   path: '/view/dashboard/schema',
   component: () => import('./complex-view/schema-view/schema-view.vue'),
 });
-// custom 自定义路由
-routes.push({
-  path: '/view/dashboard/todo',
-  component: () => import('./todo/todo.vue'),
-});
+
+const siderRoutes = [
+  {
+    path: 'iframe',
+    component: () => import('./complex-view/iframe-view/iframe-view.vue'),
+  },
+  {
+    path: 'schema',
+    component: () => import('./complex-view/schema-view/schema-view.vue'),
+  },
+];
+// 业务拓展路由
+if (typeof businessDashboardRouterConfig === 'function') {
+  businessDashboardRouterConfig({
+    routes,
+    siderRoutes,
+  });
+}
 
 //左侧菜单
 routes.push({
   path: '/view/dashboard/sider/',
   component: () => import('./complex-view/sider-view/sider-view.vue'),
-  children: [
-    {
-      path: 'iframe',
-      component: () => import('./complex-view/iframe-view/iframe-view.vue'),
-    },
-    {
-      path: 'schema',
-      component: () => import('./complex-view/schema-view/schema-view.vue'),
-    },
-    // custom 自定义路由
-    {
-      path: 'todo',
-      component: () => import('./todo/todo.vue'),
-    },
-  ],
+  children: siderRoutes,
 });
 
 // 左侧兜底策略

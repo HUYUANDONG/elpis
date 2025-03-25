@@ -1,6 +1,7 @@
-import Input from './complex/input/input.vue';
-import InputNumber from './complex/input-number/input-number.vue';
-import Select from './complex/select/select.vue';
+import Input from './complex-view/input/input.vue';
+import InputNumber from './complex-view/input-number/input-number.vue';
+import Select from './complex-view/select/select.vue';
+import BusinessFormItemConfig from '@businessFormItemConfig';
 const FormItemConfig = {
   input: {
     component: Input,
@@ -12,4 +13,7 @@ const FormItemConfig = {
     component: Select,
   },
 };
-export default FormItemConfig;
+export default {
+  ...FormItemConfig,
+  ...BusinessFormItemConfig,
+};

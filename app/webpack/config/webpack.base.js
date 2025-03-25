@@ -4,6 +4,7 @@ const { VueLoaderPlugin } = require('vue-loader');
 const webpack = require('webpack');
 const HtmlWebPackPlugin = require('html-webpack-plugin');
 const merge = require('webpack-merge');
+const fs = require('fs');
 
 /**
  * webpack 基础配置
@@ -99,28 +100,57 @@ const elpisConfig = {
   //配置模块解析的具体行为（定义webpack在打包时如何找到并解析模块的路径）
   resolve: {
     extensions: ['.js', '.vue', '.less', '.css'],
-    alias: {
-      vue: require.resolve('vue'),
-      '@babel/runtime/helpers/asyncToGenerator': require.resolve('@babel/runtime/helpers/asyncToGenerator'),
-      '@babel/runtime/regenerator': require.resolve('@babel/runtime/regenerator'),
+    alias: (() => {
+      const aliasMap = {};
+      const blackLibsPath = path.resolve(__dirname, '../libs/blank.js');
+      // dashboard 路由拓展配置
+      const businessDashboardRouterConfig = path.resolve(process.cwd(), './app/pages/dashboard/router.js');
+      aliasMap['@businessDashboardRouterConfig'] = fs.existsSync(businessDashboardRouterConfig)
+        ? businessDashboardRouterConfig
+        : blackLibsPath;
 
-      '@elpisPages': path.resolve(__dirname, '../../pages'), //路径别名
-      '@elpisCommon': path.resolve(__dirname, '../../pages/common'),
-      '@elpisCurl': path.resolve(__dirname, '../../pages/common/curl.js'),
-      '@elpisUtil': path.resolve(__dirname, '../../pages/common/util.js'),
+      // schema-view拓展组件配置
+      const businessComponentsConfig = path.resolve(
+        process.cwd(),
+        './app/pages/dashboard/complex-view/schema-view/components/components-config.js',
+      );
+      aliasMap['@businessComponentsConfig'] = fs.existsSync(businessComponentsConfig) ? businessComponentsConfig : {};
 
-      '@elpisWidgets': path.resolve(__dirname, '../../pages/widgets'),
-      '@elpisHeaderContainer': path.resolve(__dirname, '../../pages/widgets/header-container/header-container.vue'),
-      '@elpisSiderContainer': path.resolve(__dirname, '../../pages/widgets/sider-container/sider-container.vue'),
-      '@elpisSchemaTable': path.resolve(__dirname, '../../pages/widgets/schema-table/schema-table.vue'),
-      '@elpisSchemaForm': path.resolve(__dirname, '../../pages/widgets/schema-form/schema-form.vue'),
-      '@elpisSchemaSearchBar': path.resolve(__dirname, '../../pages/widgets/schema-search-bar/schema-search-bar.vue'),
+      // schema-form拓展组件配置
+      const businessFormItemConfig = path.resolve(process.cwd(), './app/pages/widgets/schema-form/form-item-config.js');
+      aliasMap['@businessFormItemConfig'] = fs.existsSync(businessFormItemConfig) ? businessFormItemConfig : {};
 
-      '@elpisStore': path.resolve(__dirname, '../../pages/store'),
-      '@elpisPlugins': path.resolve(__dirname, '../../pages/plugins'),
-      '@elpisRouter': path.resolve(__dirname, '../../pages/router'),
-      '@elpisBoot': path.resolve(__dirname, '../../pages/boot.js'),
-    },
+      // schema-search-bar拓展组件配置
+      const businessSearchItemConfig = path.resolve(
+        process.cwd(),
+        './app/pages/widgets/schema-search-bar/search-item-config.js',
+      );
+      aliasMap['@businessSearchItemConfig'] = fs.existsSync(businessSearchItemConfig) ? businessSearchItemConfig : {};
+
+      return {
+        vue: require.resolve('vue'),
+        '@babel/runtime/helpers/asyncToGenerator': require.resolve('@babel/runtime/helpers/asyncToGenerator'),
+        '@babel/runtime/regenerator': require.resolve('@babel/runtime/regenerator'),
+
+        '@elpisPages': path.resolve(__dirname, '../../pages'), //路径别名
+        '@elpisCommon': path.resolve(__dirname, '../../pages/common'),
+        '@elpisCurl': path.resolve(__dirname, '../../pages/common/curl.js'),
+        '@elpisUtil': path.resolve(__dirname, '../../pages/common/util.js'),
+
+        '@elpisWidgets': path.resolve(__dirname, '../../pages/widgets'),
+        '@elpisHeaderContainer': path.resolve(__dirname, '../../pages/widgets/header-container/header-container.vue'),
+        '@elpisSiderContainer': path.resolve(__dirname, '../../pages/widgets/sider-container/sider-container.vue'),
+        '@elpisSchemaTable': path.resolve(__dirname, '../../pages/widgets/schema-table/schema-table.vue'),
+        '@elpisSchemaForm': path.resolve(__dirname, '../../pages/widgets/schema-form/schema-form.vue'),
+        '@elpisSchemaSearchBar': path.resolve(__dirname, '../../pages/widgets/schema-search-bar/schema-search-bar.vue'),
+
+        '@elpisStore': path.resolve(__dirname, '../../pages/store'),
+        '@elpisPlugins': path.resolve(__dirname, '../../pages/plugins'),
+        '@elpisRouter': path.resolve(__dirname, '../../pages/router'),
+        '@elpisBoot': path.resolve(__dirname, '../../pages/boot.js'),
+        ...aliasMap,
+      };
+    })(),
   },
   //配置插件
   plugins: [
