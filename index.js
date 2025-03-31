@@ -6,6 +6,15 @@ const FEBuildProd = require('./app/webpack/prod');
 
 module.exports = {
   /**
+   * 服务端基础
+   */
+  Controller: {
+    Base: require('./app/controller/base.js'),
+  },
+  Service: {
+    Base: require('./app/service/base.js'),
+  },
+  /**
    * 前端构建
    * @param {string} env 环境变量 local: 开发环境 production: 生产环境
    */
