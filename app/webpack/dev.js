@@ -13,7 +13,7 @@ module.exports = () => {
   const app = express();
   const compiler = webpack(webpackConfig); //初始化配置
   //指定静态目录
-  app.use(express.static(path.resolve(__dirname, '../public/dist/')));
+  app.use(express.static(path.resolve(process.cwd(), './app/public/dist/')));
   // 引入 webpack-dev-middleware 中间件 （监控文件改动）
   app.use(
     devMiddleware(compiler, {
