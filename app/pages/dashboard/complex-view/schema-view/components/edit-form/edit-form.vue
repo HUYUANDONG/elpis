@@ -4,7 +4,13 @@
       <span>{{ title }}</span>
     </template>
     <template #default>
-      <SchemaForm ref="schemaFormRef" v-loading="loading" :schema="components[name]?.schema" :model="dtoValue" />
+      <SchemaForm
+        ref="schemaFormRef"
+        v-loading="loading"
+        :schema="components[name]?.schema"
+        :model="dtoValue"
+        @update-form-field="onUpdateFormFiled"
+      />
     </template>
     <template #footer>
       <el-button @click="close"> 取消 </el-button>
@@ -87,6 +93,69 @@ const save = async () => {
   // 刷新表格数据
   emit('command', {
     event: 'loadTableData',
+  });
+};
+/**
+ * 处理联动规则
+ * @param {linkages} linkages 联动规则
+ * @param {currentValue} currentValue 字段值
+ */
+const onUpdateFormFiled = ({ linkages, currentValue }) => {
+  linkages.forEach((linkage) => {
+    // 检查条件
+    if (!linkage.condition) {
+      return;
+    }
+    let conditionFn = null;
+    try {
+      conditionFn = new Function('return ' + linkage.condition)();
+    } catch (error) {
+      console.error(linkage.condition + `函数表达式错误`);
+    }
+    if (!conditionFn) {
+      return;
+    }
+    if (conditionFn && !conditionFn(currentValue, { ...schemaFormRef.value.getValue() })) {
+      return;
+    }
+
+    // 处理目标字段（支持多目标）
+    const targetFields = Array.isArray(linkage.target) ? linkage.target : [linkage.target];
+
+    targetFields.forEach((targetName) => {
+      const targetField = components.value[name.value]?.schema.properties[targetName];
+      if (!targetField) return;
+
+      // 执行联动动作
+      switch (linkage.action) {
+        case 'show':
+          targetField.option.visible = true;
+          break;
+        case 'hide':
+          targetField.option.visible = false;
+          break;
+        case 'enable':
+          targetField.option.disabled = false;
+          break;
+        case 'disable':
+          targetField.option.disabled = true;
+          break;
+        case 'updateOptions':
+          if (typeof linkage.options === 'string') {
+            try {
+              const optionsFn = new Function('return ' + linkage.options)();
+              targetField.option.emunList = optionsFn(targetName, { ...schemaFormRef.value.getValue() });
+            } catch (error) {}
+          } else {
+            targetField.option.emunList = linkage.options;
+          }
+          break;
+        case 'custom':
+          linkage.customAction?.(targetField, { ...schemaFormRef.value.getValue() });
+          break;
+        default:
+      }
+    });
   });
 };
 defineExpose({

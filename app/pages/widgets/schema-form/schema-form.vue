@@ -9,6 +9,7 @@
         :schema="scheamItem"
         :model="model ? model[key] : undefined"
         :schema-key="key"
+        @field-change="handleFieldChange"
       />
     </template>
   </el-row>
@@ -19,7 +20,7 @@ import FormItemConfig from './form-item-config.js';
 import Ajv from 'ajv';
 const ajv = new Ajv();
 provide('ajv', ajv);
-
+const emit = defineEmits(['update-form-field']);
 const props = defineProps({
   /**
      * schema 结构
@@ -56,6 +57,8 @@ const props = defineProps({
   },
 });
 const { schema } = toRefs(props);
+// const schema = ref({ ...propSchema.value });
+
 const formComListRef = ref([]);
 /**
  * 表单校验
@@ -73,6 +76,20 @@ const getValue = () => {
     return { ...prev, ...item.getValue() };
   }, {});
 };
+
+/**
+ *  字段联动变化处理
+ * @param {fieldName} fieldName 字段名称
+ * @param {value} value 字段值
+ */
+const handleFieldChange = ({ fieldName, value }) => {
+  console.log('🚀 ~ handleFieldChange ~ fieldName:', schema.value);
+  // 处理联动
+  if (schema.value.properties[fieldName]?.linkages?.length) {
+    emit('update-form-field', { linkages: schema.value.properties[fieldName].linkages, currentValue: value });
+  }
+};
+
 defineExpose({
   validate,
   getValue,

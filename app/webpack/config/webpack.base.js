@@ -162,7 +162,7 @@ const elpisConfig = {
     new webpack.ProvidePlugin({
       Vue: 'vue',
       axios: 'axios',
-      _: 'lodash',
+      _: 'lodash-es',
     }),
     // 定义全局常量
     new webpack.DefinePlugin({
