@@ -84,6 +84,15 @@ const dashboardConfig = {
               detailPanelOption: {
                 ...elTableColumnConfig, // 标准el-table-column配置
               },
+
+              linkages: [
+                {
+                  action: 'show' | 'hide' | 'enable' | 'disable' | 'updateOptions' | 'custom',
+                  condition: ((value, formData) => boolean).toString(), //触发条件
+                  options: [] | ((targetField, formData) => []).toString(), //select、radio等的数据源
+                  customAction: ((targetField, formData) => undefined).toString(), // 自定义动作
+                },
+              ],
             },
             // ...
           },

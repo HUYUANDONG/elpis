@@ -1,7 +1,7 @@
+import _ from 'lodash';
 import { ref, watch, onMounted, nextTick } from 'vue';
 import { useRoute } from 'vue-router';
 import { useMenuStore } from '@elpisStore/menu';
-
 export const useSchema = () => {
   const route = useRoute();
   const menuStore = useMenuStore();
@@ -23,7 +23,8 @@ export const useSchema = () => {
     if (menuItem && menuItem.schemaConfig) {
       const { schemaConfig: sConfig } = menuItem;
       //深拷贝schema，防止污染数据
-      const configSchema = JSON.parse(JSON.stringify(sConfig.schema));
+      const configSchema = _.cloneDeep(sConfig.schema);
+      console.log('🚀 ~ buildData ~ configSchema:', _.cloneDeep(sConfig.schema));
       api.value = sConfig.api ?? '';
       tableSchema.value = {};
       tableConfig.value = undefined;

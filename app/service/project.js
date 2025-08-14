@@ -8,6 +8,7 @@ module.exports = (app) => {
      */
     async get({ projKey }) {
       const projectConfig = modelList.find((item) => item.project[projKey])?.project[projKey];
+      console.log('🚀 ~ get ~ projectConfig:', projectConfig);
       return projectConfig;
     }
     /**

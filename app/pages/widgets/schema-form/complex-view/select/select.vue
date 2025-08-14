@@ -31,7 +31,7 @@ const props = defineProps({
   model: [Number, String, Array],
 });
 const name = ref('select');
-
+const emit = defineEmits(['field-change']);
 const { schemaKey, schema } = props;
 const { model } = toRefs(props);
 const validTips = ref(null);
@@ -86,8 +86,11 @@ const validate = () => {
 const getValue = () => {
   return dtoValue.value != undefined ? { [schemaKey]: dtoValue.value } : {};
 };
-const onChange = () => {
-  validate();
+const onChange = (value) => {
+  let isValidate = validate();
+  if (isValidate) {
+    emit('field-change', { fieldName: schemaKey, value });
+  }
 };
 
 defineExpose({

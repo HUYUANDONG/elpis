@@ -57,6 +57,7 @@ module.exports = (app) => {
         preList.push({ model: dtoModel, project: dtoProject });
         return preList;
       }, []);
+      console.log('🚀 ~ getModelList ~ dtoModelList:', dtoModelList);
       this.success(ctx, dtoModelList);
     }
   };
